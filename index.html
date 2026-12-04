@@ -35,7 +35,7 @@ h2 { font-size: clamp(1.6rem, 3.4vw, 2.4rem); line-height: 1.1; letter-spacing: 
 h3 { font-size: var(--s1); line-height: 1.25; letter-spacing: -.015em; }
 p { margin: 0; max-width: 62ch; }
 .mono { font-family: var(--f-mono); font-size: var(--s-1); letter-spacing: .02em; }
-.eyebrow { font-family: var(--f-mono); font-size: .75rem; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); }
+.eyebrow { font-family: var(--f-mono); font-size: .8125rem; letter-spacing: 0; color: var(--muted); }
 .muted { color: var(--muted); }
 .num { font-variant-numeric: tabular-nums; }
 a { color: var(--cobalt); }
@@ -45,178 +45,209 @@ button { font: inherit; cursor: pointer; }
 /* шапка */
 body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--paper); }
 header.top { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 9; background: color-mix(in srgb, var(--paper) 88%, transparent); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); }
-header.top .wrap { display: flex; align-items: center; gap: 1rem; padding-block: .7rem; }
-.brand { display: flex; align-items: center; gap: .55rem; text-decoration: none; color: var(--ink); margin-right: auto; }
+header.top .wrap { display: flex; align-items: center; gap: 1rem; padding-block: .75rem; }
+.brand { display: flex; align-items: center; gap: .5rem; text-decoration: none; color: var(--ink); margin-right: auto; }
 .mark { width: 34px; height: 28px; background: var(--cobalt); -webkit-mask: url("data:image/png;base64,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") center/contain no-repeat; mask: url("data:image/png;base64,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") center/contain no-repeat; flex: none; }
 /* словесный знак: Manrope 800, ручной кернинг пар B-i, W-a, t-t */
 .wordmark { font-family: var(--f-display); font-weight: 800; font-size: 1.15rem; letter-spacing: -.02em; line-height: 1; white-space: nowrap; }
 .wordmark .k-bi { letter-spacing: -.015em; } .wordmark .k-wa { letter-spacing: -.075em; } .wordmark .k-tt { letter-spacing: -.035em; }
 .wordmark .w { color: var(--cobalt); }
-nav.links { display: flex; gap: 1.2rem; }
+nav.links { display: flex; gap: 1.25rem; }
 nav.links a { color: var(--ink); text-decoration: none; font-size: .9rem; }
 nav.links a:hover { color: var(--cobalt); }
 .langsel { position: relative; display: inline-flex; align-items: center; }
 .langsel svg { position: absolute; left: .6rem; width: 15px; height: 15px; color: var(--muted); pointer-events: none; }
 .langsel::after { content: ""; position: absolute; right: .7rem; width: 6px; height: 6px; border-right: 1.5px solid var(--muted); border-bottom: 1.5px solid var(--muted); transform: rotate(45deg) translateY(-2px); pointer-events: none; }
-.langsel select { appearance: none; -webkit-appearance: none; font: 500 .82rem var(--f-body); color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: .4rem 1.9rem .4rem 2rem; cursor: pointer; max-width: 9.5rem; }
+.langsel select { appearance: none; -webkit-appearance: none; font: 500 .82rem var(--f-body); color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 8px 28px 8px 32px; cursor: pointer; max-width: 9.5rem; }
 .langsel select:hover { border-color: var(--ink); }
-.btn { display: inline-flex; align-items: center; gap: .5rem; border-radius: 999px; padding: .7rem 1.25rem; font-weight: 600; font-size: .95rem; border: 1px solid transparent; text-decoration: none; transition: transform .15s, background .15s; }
-.btn:active { transform: translateY(1px); }
+.btn { display: inline-flex; align-items: center; gap: .5rem; border-radius: 10px; padding: 12px 20px; font-weight: 600; font-size: .9375rem; border: 1px solid transparent; text-decoration: none; transition: transform .15s, background-color .15s, border-color .15s; }
+.btn:active { transform: scale(.98); }
 .btn-primary { background: var(--cobalt); color: var(--cobalt-ink); }
 .btn-primary:hover { background: color-mix(in srgb, var(--cobalt) 88%, var(--ink)); }
 .btn-ghost { background: transparent; color: var(--ink); border-color: var(--line); }
 .btn-ghost:hover { border-color: var(--ink); }
-.btn-sm { padding: .45rem .9rem; font-size: .85rem; }
-.trialchip { font: 500 .75rem var(--f-mono); padding: .35rem .7rem; border-radius: 999px; background: var(--fill); color: var(--ink); border: 0; }
+.btn-sm { padding: 8px 16px; font-size: .875rem; }
+.navlink { color: var(--ink); text-decoration: none; font-size: .875rem; font-weight: 500; }
+.navlink:hover { color: var(--cobalt); }
+.trialchip { font: 500 .75rem var(--f-mono); padding: 4px 12px; border-radius: 8px; background: var(--fill); color: var(--ink); border: 0; }
 @media (max-width: 52rem) { nav.links { display: none; } }
-@media (max-width: 30rem) { header.top .wrap { flex-wrap: wrap; gap: .45rem .5rem; } header.top .brand { flex-basis: 100%; } header.top .btn-sm { padding-inline: .7rem; font-size: .8rem; } .langsel select { padding-right: 1.5rem; font-size: .78rem; } }
+@media (max-width: 30rem) { header.top .wrap { gap: 12px; } header.top #acct-btn { display: none; } .langsel select { padding-right: 24px; font-size: .8125rem; max-width: 8rem; } }
 
-/* первый экран */
-.hero { padding-block: clamp(2.5rem, 7vw, 5.5rem) clamp(2rem, 5vw, 4rem); }
-.hero .wrap { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, .9fr); gap: clamp(2rem, 5vw, 4.5rem); align-items: end; }
+/* первый экран: заголовок во всю ширину, под ним график сезона — главный предмет страницы */
+.hero { padding-block: clamp(40px, 5vw, 72px) clamp(48px, 6vw, 80px); }
+.hero h1 { font-size: clamp(2.25rem, 4.6vw, 4rem); line-height: 1.04; letter-spacing: -.03em; margin-top: 16px; }
 .hero h1 .accent { color: var(--cobalt); display: block; }
-.hero .lead { font-size: var(--s1); margin-top: 1.4rem; color: var(--ink); max-width: 36ch; }
-.hero .ctas { display: flex; gap: .7rem; flex-wrap: wrap; margin-top: 2rem; }
-.coords { margin-top: 2.2rem; display: flex; gap: 1.6rem; flex-wrap: wrap; color: var(--muted); }
-.proofcard { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 1.4rem; position: relative; overflow: hidden; }
-.proofcard .row { display: flex; justify-content: space-between; gap: 1rem; align-items: baseline; padding-block: .55rem; border-top: 1px dashed var(--line); }
-.proofcard .row:first-of-type { border-top: 0; }
-.proofcard .big { font-family: var(--f-display); font-size: 2.6rem; font-weight: 600; letter-spacing: -.02em; line-height: 1; color: var(--cobalt); }
-.verdict { display: inline-flex; align-items: center; gap: .4rem; font: 600 .72rem var(--f-mono); letter-spacing: .04em; text-transform: uppercase; padding: .3rem .65rem; border-radius: 999px; }
-.verdict::before { content: ""; width: .5rem; height: .5rem; border-radius: 50%; background: currentColor; }
+.hero-sub { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 24px 48px; align-items: end; margin-top: 24px; }
+.hero .lead { font-size: var(--s1); color: var(--ink); max-width: 54ch; }
+.hero .ctas { display: flex; gap: 12px; flex-wrap: wrap; }
+.scope { margin: 48px 0 0; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 24px 24px 20px; }
+.scope-head { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between; align-items: baseline; }
+.scope-head h2 { font: 500 1rem/1.4 var(--f-body); letter-spacing: 0; max-width: 60ch; }
+.scope-head .legend { margin: 0; }
+.scope-plot { position: relative; margin-top: 8px; }
+.scope-plot svg { display: block; width: 100%; height: auto; overflow: visible; }
+.scope-plot text { font-family: var(--f-mono); font-size: 11px; fill: var(--muted); }
+.callout { position: absolute; top: 0; display: flex; flex-direction: column; gap: 4px; padding: 8px 12px; border-radius: 8px; background: var(--surface); border: 1px solid var(--line); font-size: .8125rem; white-space: nowrap; box-shadow: 0 2px 8px rgba(12, 35, 64, .06); }
+.callout b { font-weight: 600; }
+.callout .verdict { align-self: flex-start; }
+.scope-foot { display: flex; flex-wrap: wrap; gap: 12px 32px; align-items: center; border-top: 1px solid var(--line); margin-top: 16px; padding-top: 16px; }
+.scope-foot > .eyebrow { flex: none; }
+.ruler { display: flex; align-items: flex-start; flex: 1 1 26rem; max-width: 40rem; }
+.ruler .seg { flex: 1; height: 1px; background: var(--line); margin-top: 4px; min-width: 16px; }
+.ruler .tk { display: flex; flex-direction: column; align-items: center; gap: 4px; padding-inline: 8px; }
+.ruler .tk i { width: 9px; height: 9px; border-radius: 50%; border: 1.5px solid var(--line); background: var(--surface); }
+.ruler .tk.on i { background: var(--signal); border-color: var(--signal); }
+.ruler .tk.stop { align-items: flex-end; text-align: right; }
+.ruler .tk:first-child { align-items: flex-start; }
+.ruler .tk.stop i { background: var(--stop); border-color: var(--stop); }
+.ruler .tk span { font: .75rem var(--f-mono); color: var(--muted); }
+.ruler .tk b { font: 500 .8125rem var(--f-body); font-variant-numeric: tabular-nums; white-space: nowrap; }
+@media (max-width: 52rem) {
+  .hero-sub { grid-template-columns: 1fr; }
+  .scope { padding: 16px; margin-top: 40px; }
+  .callout { position: static; margin-bottom: 8px; align-self: flex-start; box-shadow: none; }
+  .scope-plot { display: flex; flex-direction: column; }
+  .ruler { flex-basis: 100%; }
+  .ruler .tk { padding-inline: 0; }
+  .ruler .seg { min-width: 8px; margin-inline: 4px; }
+  .ruler .tk b { white-space: normal; }
+}
+.verdict { display: inline-flex; align-items: center; gap: 6px; font: 500 .75rem var(--f-mono); padding: 4px 8px; border-radius: 6px; white-space: nowrap; }
+.verdict::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
 .v-hit, .v-calm { color: var(--calm); background: color-mix(in srgb, var(--calm) 13%, transparent); }
 .v-act { color: var(--signal); background: color-mix(in srgb, var(--signal) 14%, transparent); }
 .v-watch { color: var(--cobalt); background: color-mix(in srgb, var(--cobalt) 13%, transparent); }
 .v-miss, .v-false_alarm { color: var(--stop); background: color-mix(in srgb, var(--stop) 12%, transparent); }
 .v-pending, .v-quiet_ok { color: var(--muted); background: var(--fill); }
-@media (max-width: 52rem) { .hero .wrap { grid-template-columns: 1fr; } }
 
 section.band { padding-block: clamp(3rem, 7vw, 5.5rem); border-top: 1px solid var(--line); }
-.sechead { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1.2rem 3rem; align-items: end; margin-bottom: 2.4rem; }
+.sechead { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1.25rem 3rem; align-items: end; margin-bottom: 2.5rem; }
 .sechead p { color: var(--muted); }
 @media (max-width: 52rem) { .sechead { grid-template-columns: 1fr; } }
 
 /* решение */
-.decision { background: var(--ink); color: var(--paper); border-radius: calc(var(--r) + 6px); padding: clamp(1.2rem, 3vw, 2.2rem); position: relative; overflow: hidden; }
+.decision { background: var(--ink); color: var(--paper); border-radius: calc(var(--r) + 6px); padding: clamp(1.25rem, 3vw, 2.25rem); position: relative; overflow: hidden; }
 .decision h2, .decision h3 { color: var(--paper); }
 .decision .eyebrow { color: color-mix(in srgb, var(--paper) 65%, transparent); }
-.states { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin: 1.6rem 0 1.8rem; }
-.state { border-top: 3px solid var(--c); padding-top: .8rem; }
-.state h3 { font-size: 1rem; color: var(--c); text-transform: uppercase; letter-spacing: .06em; font-family: var(--f-mono); font-weight: 600; }
-.state p { font-size: .9rem; color: color-mix(in srgb, var(--paper) 82%, transparent); margin-top: .4rem; }
-.state .who { display: block; margin-top: .35rem; }
+.states { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin: 1.5rem 0 1.75rem; }
+.state { border-top: 3px solid var(--c); padding-top: .75rem; }
+.state h3 { font-size: 1rem; color: var(--c); letter-spacing: 0; font-weight: 600; }
+.state p { font-size: .9rem; color: color-mix(in srgb, var(--paper) 82%, transparent); margin-top: .5rem; }
+.state .who { display: block; margin-top: .25rem; }
 .state .who b { color: var(--paper); font-weight: 600; }
 @media (max-width: 52rem) { .states { grid-template-columns: 1fr; } }
 .nights { display: flex; flex-direction: column; gap: .5rem; position: relative; }
-.night { display: grid; grid-template-columns: 9.5rem minmax(0, 1fr) 9rem; gap: 1rem; align-items: center; background: color-mix(in srgb, var(--paper) 7%, transparent); border-radius: 12px; padding: .85rem 1rem; }
+.night { display: grid; grid-template-columns: 9.5rem minmax(0, 1fr) 9rem; gap: 1rem; align-items: center; background: color-mix(in srgb, var(--paper) 7%, transparent); border-radius: 12px; padding: .75rem 1rem; }
 .night .when b { display: block; font-family: var(--f-display); font-weight: 600; font-size: 1.02rem; letter-spacing: -.01em; }
 .night .when span { font-size: .8rem; color: color-mix(in srgb, var(--paper) 65%, transparent); }
-.night .facts { display: flex; gap: 1.4rem; flex-wrap: wrap; font-size: .85rem; }
-.night .facts div span { display: block; font: .68rem var(--f-mono); text-transform: uppercase; letter-spacing: .04em; color: color-mix(in srgb, var(--paper) 58%, transparent); }
+.night .facts { display: flex; gap: 1.5rem; flex-wrap: wrap; font-size: .85rem; }
+.night .facts div span { display: block; font: .75rem var(--f-body); color: color-mix(in srgb, var(--paper) 58%, transparent); }
 .night .facts div b { font-variant-numeric: tabular-nums; font-weight: 600; }
-.night .meter { height: 4px; border-radius: 2px; background: color-mix(in srgb, var(--paper) 15%, transparent); margin-top: .35rem; width: 5.5rem; }
+.night .meter { height: 4px; border-radius: 2px; background: color-mix(in srgb, var(--paper) 15%, transparent); margin-top: .25rem; width: 5.5rem; }
 .night .meter i { display: block; height: 100%; border-radius: 2px; }
-.bigv { justify-self: end; font: 700 .8rem var(--f-mono); letter-spacing: .05em; text-transform: uppercase; padding: .55rem .9rem; border-radius: 10px; text-align: center; min-width: 8.5rem; }
+.bigv { justify-self: end; font: 600 .8125rem var(--f-body); padding: 8px 16px; border-radius: 8px; text-align: center; min-width: 8.5rem; }
 .bigv.act { background: var(--signal); color: #0C2340; }
 .bigv.watch { background: #5AA2EC; color: #0C2340; }
 .bigv.calm { background: color-mix(in srgb, var(--paper) 14%, transparent); color: var(--paper); }
 @media (max-width: 40rem) { .night { grid-template-columns: 1fr auto; } .night .facts { grid-column: 1 / -1; grid-row: 2; } }
 .lock { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; background: color-mix(in srgb, var(--ink) 55%, transparent); backdrop-filter: blur(7px); -webkit-backdrop-filter: blur(7px); border-radius: 12px; padding: 1rem; }
-.lock p { color: var(--paper); margin: 0 auto .9rem; max-width: 34ch; }
-.decision .foot { margin-top: 1.2rem; font-size: .8rem; color: color-mix(in srgb, var(--paper) 62%, transparent); }
+.lock p { color: var(--paper); margin: 0 auto 1rem; max-width: 34ch; }
+.offnote { color: color-mix(in srgb, var(--paper) 82%, transparent); display: flex; flex-wrap: wrap; gap: 16px 24px; align-items: center; justify-content: space-between; padding: 20px; border-radius: 12px; background: color-mix(in srgb, var(--paper) 7%, transparent); }
+.offnote p { max-width: 60ch; }
+.decision .foot { margin-top: 1.25rem; font-size: .8rem; color: color-mix(in srgb, var(--paper) 62%, transparent); }
 
 /* доказательства */
 .kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; margin-bottom: 2rem; }
 .kpi { padding: 1rem 0 0; border-top: 1px solid var(--ink); }
-.kpi .v { font-family: var(--f-display); font-size: clamp(1.8rem, 3.6vw, 2.6rem); font-weight: 600; letter-spacing: -.02em; line-height: 1; }
+.kpi .v { font-variant-numeric: tabular-nums; font-family: var(--f-display); font-size: clamp(1.8rem, 3.6vw, 2.6rem); font-weight: 600; letter-spacing: -.02em; line-height: 1; }
 .kpi .v small { font-size: .5em; letter-spacing: -.01em; color: var(--muted); }
 .kpi p { font-size: .85rem; color: var(--muted); margin-top: .5rem; }
 @media (max-width: 52rem) { .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-.charts { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: 1.4rem; }
+.charts { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: 1.5rem; }
 @media (max-width: 52rem) { .charts { grid-template-columns: 1fr; } }
-.trk { display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: .7rem; margin: .8rem 0 1rem; }
-.trk > div { border-left: 4px solid var(--c); background: var(--bg, transparent); padding: .6rem .8rem; border-radius: 10px; font-size: .86rem; color: var(--muted); line-height: 1.4; }
-.trk b { display: block; font-size: 1.35rem; color: var(--ink); margin-bottom: .15rem; font-variant-numeric: tabular-nums; }
-.panel { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 1.3rem; position: relative; min-width: 0; }
-.panel h3 { margin-bottom: .3rem; }
+.trk { display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: .75rem; margin: .75rem 0 1rem; }
+.trk > div { border-top: 2px solid var(--c); padding: 12px 0 0; font-size: .86rem; color: var(--muted); line-height: 1.4; }
+.trk b { display: block; font-family: var(--f-display); font-weight: 600; font-size: 1.5rem; color: var(--ink); margin-bottom: .25rem; font-variant-numeric: tabular-nums; }
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 1.25rem; position: relative; min-width: 0; }
+.panel h3 { margin-bottom: .25rem; }
 .panel .cap { font-size: .85rem; color: var(--muted); margin-bottom: 1rem; }
 .chart svg { display: block; width: 100%; height: auto; overflow: visible; }
 .chart text { font-family: var(--f-mono); font-size: 10px; fill: var(--muted); }
-.legend { display: flex; flex-wrap: wrap; gap: .4rem 1.1rem; font-size: .78rem; color: var(--muted); margin-top: .8rem; }
-.legend i { display: inline-block; width: .7rem; height: .7rem; border-radius: 3px; margin-right: .35rem; vertical-align: -1px; }
+.legend { display: flex; flex-wrap: wrap; gap: .5rem 1rem; font-size: .78rem; color: var(--muted); margin-top: .75rem; }
+.legend i { display: inline-block; width: .7rem; height: .7rem; border-radius: 3px; margin-right: .25rem; vertical-align: -1px; }
 .legend i.dot { border-radius: 50%; }
-.tip { position: absolute; pointer-events: none; z-index: 5; background: var(--ink); color: var(--paper); font: .75rem/1.4 var(--f-mono); padding: .45rem .6rem; border-radius: 8px; white-space: nowrap; display: none; }
-.honest { margin-top: 1.4rem; font-size: .9rem; color: var(--muted); border-left: 3px solid var(--line); padding-left: 1rem; }
-.loglist { display: grid; gap: .4rem; margin-top: .4rem; max-height: 27rem; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; padding-right: .4rem; -webkit-mask-image: linear-gradient(180deg, #000 85%, transparent); mask-image: linear-gradient(180deg, #000 85%, transparent); }
+.tip { position: absolute; pointer-events: none; z-index: 5; background: var(--ink); color: var(--paper); font: .75rem/1.4 var(--f-mono); padding: .5rem .5rem; border-radius: 8px; white-space: nowrap; display: none; }
+.honest { margin-top: 1.5rem; font-size: .9rem; color: var(--muted); border-left: 3px solid var(--line); padding-left: 1rem; }
+.loglist { display: grid; gap: .5rem; margin-top: .5rem; max-height: 27rem; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; padding-right: .5rem; -webkit-mask-image: linear-gradient(180deg, #000 85%, transparent); mask-image: linear-gradient(180deg, #000 85%, transparent); }
 .loglist.at-end { -webkit-mask-image: none; mask-image: none; }
-.logrow { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: .8rem; align-items: center; font-size: .88rem; padding-block: .45rem; border-bottom: 1px dashed var(--line); }
+.logrow { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: .75rem; align-items: center; font-size: .88rem; padding-block: .5rem; border-bottom: 1px dashed var(--line); }
 .logrow:last-child { border-bottom: 0; }
 
 /* сезоны и деньги */
-.year { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 3px; margin: .4rem 0 .6rem; }
-.year div { height: 2.6rem; border-radius: 6px; background: var(--fill); display: flex; align-items: flex-end; justify-content: center; padding-bottom: .25rem; font: .62rem var(--f-mono); color: var(--muted); text-transform: uppercase; }
+.year { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 3px; margin: .5rem 0 .5rem; }
+.year div { height: 2.6rem; border-radius: 6px; background: var(--fill); display: flex; align-items: flex-end; justify-content: center; padding-bottom: .25rem; font: .6875rem var(--f-mono); color: var(--muted); }
 .year div.on { background: color-mix(in srgb, var(--cobalt) 22%, transparent); color: var(--ink); }
 .year div.peak { background: var(--cobalt); color: var(--cobalt-ink); }
-.money { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.4rem; margin-top: 1.6rem; }
+.money { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem; margin-top: 1.5rem; }
 @media (max-width: 52rem) { .money { grid-template-columns: 1fr; } }
-.hbar { display: grid; grid-template-columns: 3.4rem minmax(0, 1fr) 4.6rem; gap: .6rem; align-items: center; font-size: .85rem; margin-top: .55rem; }
+.hbar { display: grid; grid-template-columns: 3.4rem minmax(0, 1fr) 4.6rem; gap: .5rem; align-items: center; font-size: .85rem; margin-top: .5rem; }
 .hbar .t { height: .7rem; border-radius: 4px; background: var(--fill); overflow: hidden; }
 .hbar .t i { display: block; height: 100%; border-radius: 4px; }
 .hbar .val { text-align: right; font-variant-numeric: tabular-nums; font-weight: 600; }
 
 /* почему мы */
-.why { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.4rem; }
+.why { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem; }
 .why > div { border-top: 1px solid var(--ink); padding-top: 1rem; }
 .why p { font-size: .92rem; color: var(--muted); margin-top: .5rem; }
 @media (max-width: 52rem) { .why { grid-template-columns: 1fr; } }
-.remit { margin-top: 2rem; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 1.2rem; align-items: start; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 1.3rem; }
-.remit .badge { font: 700 .9rem var(--f-display); letter-spacing: .02em; border: 2px solid var(--cobalt); color: var(--cobalt); border-radius: 10px; padding: .55rem .7rem; }
+.remit { margin-top: 2rem; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 1.25rem; align-items: start; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 1.25rem; }
+.remit .badge { font: 600 .875rem var(--f-display); border: 1.5px solid var(--cobalt); color: var(--cobalt); border-radius: 8px; padding: .5rem .75rem; }
 .remit p { font-size: .92rem; }
 
 /* Европа */
-.eu { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr)); gap: .8rem; }
-.eu .c { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 1rem; display: flex; flex-direction: column; gap: .3rem; }
-.eu .c b { font-family: var(--f-display); font-size: 1.4rem; letter-spacing: -.015em; }
-.eu .c .idx { font: 600 .8rem var(--f-mono); }
+.eu { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 8.5rem), 1fr)); gap: .75rem; }
+.eu .c { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 1rem; display: flex; flex-direction: column; gap: .25rem; }
+.eu .c b { font-variant-numeric: tabular-nums; font-family: var(--f-display); font-size: 1.4rem; letter-spacing: -.015em; }
+.eu .c .idx { font: 500 .8125rem var(--f-mono); }
 
 /* доступ */
-.plans { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.2rem; }
+.plans { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; }
 @media (max-width: 52rem) { .plans { grid-template-columns: 1fr; } }
-.plan { border: 1px solid var(--line); border-radius: var(--r); padding: 1.6rem; background: var(--surface); display: flex; flex-direction: column; gap: .8rem; }
+.plan { border: 1px solid var(--line); border-radius: var(--r); padding: 1.5rem; background: var(--surface); display: flex; flex-direction: column; gap: .75rem; }
 .plan.main { border-color: var(--cobalt); box-shadow: 0 0 0 1px var(--cobalt); }
 .plan .price { font-family: var(--f-display); font-size: 2.2rem; font-weight: 600; letter-spacing: -.02em; }
-.plan ul { margin: 0; padding-left: 1.1rem; color: var(--muted); font-size: .92rem; display: grid; gap: .3rem; }
+.plan ul { margin: 0; padding-left: 1rem; color: var(--muted); font-size: .92rem; display: grid; gap: .25rem; }
 .plan .btn { align-self: flex-start; margin-top: auto; }
 
-footer { border-top: 1px solid var(--line); padding-block: 2.2rem 3rem; font-size: .82rem; color: var(--muted); }
+footer { border-top: 1px solid var(--line); padding-block: 2.25rem 3rem; font-size: .82rem; color: var(--muted); }
 footer .wrap { display: flex; flex-wrap: wrap; gap: 1rem 2.5rem; justify-content: space-between; }
 
-.coop { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.2rem; }
+.coop { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; }
 .coop .plan p { color: var(--muted); font-size: .92rem; }
 @media (max-width: 52rem) { .coop { grid-template-columns: 1fr; } }
-.field textarea { font: inherit; padding: .65rem .75rem; border-radius: 10px; border: 1px solid var(--line); background: var(--paper); color: var(--ink); width: 100%; resize: vertical; }
+.field textarea { font: inherit; padding: .75rem .75rem; border-radius: 10px; border: 1px solid var(--line); background: var(--paper); color: var(--ink); width: 100%; resize: vertical; }
 /* окно запроса */
 [hidden] { display: none !important; }
 .overlay { position: fixed; inset: 0; z-index: 20; background: color-mix(in srgb, var(--ink) 60%, transparent); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); display: grid; place-items: center;
   padding: max(16px, env(safe-area-inset-top, 0px)) max(16px, env(safe-area-inset-right, 0px)) max(16px, env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px)); overflow-y: auto; }
-.dialog { background: var(--surface); color: var(--ink); width: min(30rem, 100%); border-radius: calc(var(--r) + 4px); padding: 1.6rem; box-shadow: 0 30px 80px rgba(0,0,0,.3); display: flex; flex-direction: column; gap: 1rem; }
+.dialog { background: var(--surface); color: var(--ink); width: min(30rem, 100%); border-radius: calc(var(--r) + 4px); padding: 1.5rem; box-shadow: 0 30px 80px rgba(0,0,0,.3); display: flex; flex-direction: column; gap: 1rem; }
 .dialog h2 { font-size: 1.5rem; }
-.field { display: flex; flex-direction: column; gap: .3rem; }
+.field { display: flex; flex-direction: column; gap: .25rem; }
 .field label { font-size: .8rem; color: var(--muted); }
-.field input, .field select { font: inherit; padding: .65rem .75rem; border-radius: 10px; border: 1px solid var(--line); background: var(--paper); color: var(--ink); width: 100%; }
+.field input, .field select { font: inherit; padding: .75rem .75rem; border-radius: 10px; border: 1px solid var(--line); background: var(--paper); color: var(--ink); width: 100%; }
 .field input:focus, .field select:focus { outline: 2px solid var(--cobalt); outline-offset: 0; }
 .check { display: flex; gap: .5rem; align-items: flex-start; font-size: .82rem; color: var(--muted); }
 .err { color: var(--stop); font-size: .82rem; min-height: 1em; }
-.tabs2 { display: flex; gap: .4rem; }
-.tabs2 button { background: none; border: 0; padding: .3rem 0; margin-right: 1rem; font-weight: 600; color: var(--muted); border-bottom: 2px solid transparent; }
+.tabs2 { display: flex; gap: .5rem; }
+.tabs2 button { background: none; border: 0; padding: .25rem 0; margin-right: 1rem; font-weight: 600; color: var(--muted); border-bottom: 2px solid transparent; }
 .tabs2 button[aria-pressed="true"] { color: var(--ink); border-color: var(--cobalt); }
 .paybox { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 1rem; align-items: center; background: var(--paper); border-radius: 12px; padding: 1rem; }
 .qr { width: 132px; height: 132px; background: #fff; border-radius: 8px; display: grid; place-items: center; padding: 6px; }
 .qr img, .qr canvas { width: 120px !important; height: 120px !important; }
 .addr { font: 500 .78rem var(--f-mono); word-break: break-all; background: var(--surface); border: 1px dashed var(--line); padding: .5rem; border-radius: 8px; }
-.closed { display: flex; gap: .6rem; align-items: center; color: var(--stop); font: 600 .78rem var(--f-mono); text-transform: uppercase; letter-spacing: .04em; }
-.demo { position: fixed; right: max(12px, env(safe-area-inset-right, 0px)); bottom: max(12px, env(safe-area-inset-bottom, 0px)); z-index: 30; background: var(--ink); color: var(--paper); border-radius: 12px; padding: .6rem; display: flex; gap: .4rem; font-size: .75rem; align-items: center; }
-.demo button { background: color-mix(in srgb, var(--paper) 15%, transparent); color: var(--paper); border: 0; border-radius: 8px; padding: .35rem .55rem; font-size: .75rem; }
+.closed { display: flex; gap: 8px; align-items: center; color: var(--stop); font: 500 .8125rem var(--f-mono); }
+.demo { position: fixed; right: max(12px, env(safe-area-inset-right, 0px)); bottom: max(12px, env(safe-area-inset-bottom, 0px)); z-index: 30; background: var(--ink); color: var(--paper); border-radius: 12px; padding: .5rem; display: flex; gap: .5rem; font-size: .75rem; align-items: center; }
+.demo button { background: color-mix(in srgb, var(--paper) 15%, transparent); color: var(--paper); border: 0; border-radius: 8px; padding: .25rem .5rem; font-size: .75rem; }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
 </style>
 
@@ -234,7 +265,7 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 1rem 2.5rem; justify-content
       <a href="#access" data-t="nav_access"></a>
     </nav>
     <label class="langsel"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.8 2.6 15.2 0 18M12 3c-2.6 2.8-2.6 15.2 0 18"/></svg><select id="lang-sel" aria-label="Language"></select></label>
-    <a class="btn btn-ghost btn-sm" id="login-btn" href="#" data-t="nav_login" hidden></a>
+    <a class="navlink" id="login-btn" href="#" data-t="nav_login" hidden></a>
     <button class="btn btn-primary btn-sm" id="acct-btn" type="button" data-open="request" data-t="cta_pilot"></button>
   </div>
 </header>
@@ -242,32 +273,32 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 1rem 2.5rem; justify-content
 <main>
   <section class="hero" id="top">
     <div class="wrap">
-      <div>
-        <div class="eyebrow" data-t="eyebrow"></div>
-        <h1 style="margin-top:1.1rem"><span data-t="h1a"></span><span class="accent" data-t="h1b"></span></h1>
+      <div class="eyebrow" data-t="eyebrow"></div>
+      <h1><span data-t="h1a"></span><span class="accent" data-t="h1b"></span></h1>
+      <div class="hero-sub">
         <p class="lead" data-t="lead"></p>
         <div class="ctas">
           <button class="btn btn-primary" type="button" data-open="request" data-t="cta_pilot"></button>
           <a class="btn btn-ghost" href="#proof" data-t="cta_proof"></a>
         </div>
-        <div class="coords mono"><span>51°42′N 3°00′E · Borssele</span><span>52°36′N 4°12′E · Hollandse Kust</span><span>D-3 … D-1</span></div>
       </div>
-      <aside class="proofcard" id="proofcard" aria-live="polite">
-        <div class="eyebrow" data-t="last_signal"></div>
-        <div class="row"><span id="pc-when" style="font-weight:600">—</span><span class="verdict v-hit" id="pc-verdict"></span></div>
-        <div class="row"><span class="muted" id="pc-risk-l"></span><span class="big num" id="pc-risk">—</span></div>
-        <div class="row"><span class="muted" data-t="pc_decision"></span><span class="num" id="pc-window" style="font-weight:600">—</span></div>
-        <div class="row"><span class="muted" data-t="pc_mw"></span><span class="num" id="pc-mw" style="font-weight:600">—</span></div>
-      </aside>
+      <figure class="scope" id="proofcard">
+        <figcaption class="scope-head">
+          <h2 id="sc-title"></h2>
+          <div class="legend"><span><i style="background:var(--signal)"></i><span data-t="lg_sig"></span></span><span><i style="background:var(--line)"></i><span data-t="lg_norm"></span></span><span><i class="dot" style="background:var(--stop)"></i><span data-t="lg_stop"></span></span></div>
+        </figcaption>
+        <div class="scope-plot"><div class="callout" id="sc-call" hidden></div><div id="sc-chart"></div><div class="tip" id="sc-tip"></div></div>
+        <div class="scope-foot" id="sc-foot" hidden><span class="eyebrow" data-t="last_signal"></span><div class="ruler" id="sc-ruler" aria-live="polite"></div></div>
+      </figure>
     </div>
   </section>
 
   <section class="band" id="profit">
     <div class="wrap">
-      <div class="panel"><div class="eyebrow" data-t="pf_eyebrow"></div><h2 style="margin:.5rem 0 .4rem" data-t="tr_h"></h2><p class="cap" data-t="tr_n"></p><p class="cap" id="tr-period"></p>
+      <div class="panel"><div class="eyebrow" data-t="pf_eyebrow"></div><h2 style="margin:8px 0" data-t="tr_h"></h2><p class="cap" data-t="tr_n"></p><p class="cap" id="tr-period"></p>
         <div class="trk" id="tr-kpi"></div><div class="chart" id="tr-chart"></div><div class="tip" id="tr-tip"></div>
         <div class="legend"><span><i style="background:var(--signal)"></i><span data-t="tr_bw"></span></span><span><i style="background:var(--muted)"></i><span data-t="tr_med"></span></span><span><i style="background:var(--line)"></i><span data-t="tr_band"></span></span></div>
-        <p class="cap" data-t="tr_note" style="margin-top:.6rem"></p></div>
+        <p class="cap" data-t="tr_note" style="margin-top:8px"></p></div>
     </div>
   </section>
 
@@ -275,7 +306,7 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 1rem 2.5rem; justify-content
     <div class="wrap">
       <div class="decision">
         <div class="eyebrow" data-t="dec_eyebrow"></div>
-        <h2 style="margin-top:.6rem" data-t="dec_title"></h2>
+        <h2 style="margin-top:8px" data-t="dec_title"></h2>
         <div class="states">
           <div class="state" style="--c: var(--signal)"><h3 data-t="st_act"></h3><p data-t="st_act_p"></p><p class="who"><b data-t="who_op"></b> <span data-t="st_act_op"></span></p><p class="who"><b data-t="who_tr"></b> <span data-t="st_act_tr"></span></p></div>
           <div class="state" style="--c: #5AA2EC"><h3 data-t="st_watch"></h3><p data-t="st_watch_p"></p></div>
@@ -289,7 +320,7 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 1rem 2.5rem; justify-content
 
   <section class="band" id="proof">
     <div class="wrap">
-      <div class="sechead"><div><div class="eyebrow" data-t="proof_eyebrow"></div><h2 style="margin-top:.6rem" data-t="proof_title"></h2></div><p data-t="proof_sub"></p></div>
+      <div class="sechead"><div><div class="eyebrow" data-t="proof_eyebrow"></div><h2 style="margin-top:8px" data-t="proof_title"></h2></div><p data-t="proof_sub"></p></div>
       <div class="kpis" id="kpis"></div>
       <p class="cap" id="kp-period" style="margin-top:8px"></p>
       <div class="charts">
@@ -297,7 +328,7 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 1rem 2.5rem; justify-content
         <div class="panel"><h3 data-t="ss_title"></h3><p class="cap" data-t="ss_sub"></p><div class="chart" id="ss-chart"></div><div class="tip" id="ss-tip"></div>
           <div class="legend"><span><i style="background:var(--signal)"></i><span data-t="lg_sig"></span></span><span><i style="background:var(--line)"></i><span data-t="lg_norm"></span></span><span><i class="dot" style="background:var(--stop)"></i><span data-t="lg_stop"></span></span></div></div>
       </div>
-      <div class="charts" style="margin-top:1.4rem">
+      <div class="charts" style="margin-top:24px">
         <div class="panel"><h3 data-t="bins_title"></h3><p class="cap" data-t="bins_sub"></p><div class="chart" id="bins-chart"></div><div class="tip" id="bins-tip"></div></div>
         <div class="panel"><h3 data-t="log_title"></h3><p class="cap" data-t="log_sub"></p><div class="loglist" id="loglist"></div></div>
       </div>
@@ -307,7 +338,7 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 1rem 2.5rem; justify-content
 
   <section class="band" id="seasons">
     <div class="wrap">
-      <div class="sechead"><div><div class="eyebrow" data-t="sea_eyebrow"></div><h2 style="margin-top:.6rem" data-t="sea_title"></h2></div><p data-t="sea_sub"></p></div>
+      <div class="sechead"><div><div class="eyebrow" data-t="sea_eyebrow"></div><h2 style="margin-top:8px" data-t="sea_title"></h2></div><p data-t="sea_sub"></p></div>
       <div class="year" id="year"></div>
       <div class="money">
         <div><h3 data-t="m_hours"></h3><div id="m-hours"></div></div>
@@ -320,7 +351,7 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 1rem 2.5rem; justify-content
 
   <section class="band" id="why">
     <div class="wrap">
-      <div class="sechead"><div><div class="eyebrow" data-t="why_eyebrow"></div><h2 style="margin-top:.6rem" data-t="why_title"></h2></div><p data-t="why_sub"></p></div>
+      <div class="sechead"><div><div class="eyebrow" data-t="why_eyebrow"></div><h2 style="margin-top:8px" data-t="why_title"></h2></div><p data-t="why_sub"></p></div>
       <div class="why">
         <div><h3 data-t="w1"></h3><p data-t="w1p"></p></div>
         <div><h3 data-t="w2"></h3><p data-t="w2p"></p></div>
@@ -332,23 +363,23 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 1rem 2.5rem; justify-content
 
   <section class="band" id="market">
     <div class="wrap">
-      <div class="sechead"><div><div class="eyebrow" data-t="mk_eyebrow"></div><h2 style="margin-top:.6rem" data-t="mk_title"></h2></div><p data-t="mk_sub"></p></div>
+      <div class="sechead"><div><div class="eyebrow" data-t="mk_eyebrow"></div><h2 style="margin-top:8px" data-t="mk_title"></h2></div><p data-t="mk_sub"></p></div>
       <div class="kpis" id="mk-kpis"></div>
-      <div class="charts" id="mk-entsoe" style="margin-top:.6rem"></div>
+      <div class="charts" id="mk-entsoe" style="margin-top:8px"></div>
       <p class="honest" data-t="mk_src"></p>
     </div>
   </section>
 
   <section class="band" id="europe">
     <div class="wrap">
-      <div class="sechead"><div><div class="eyebrow" data-t="eu_eyebrow"></div><h2 style="margin-top:.6rem" data-t="eu_title"></h2></div><p data-t="eu_sub"></p></div>
+      <div class="sechead"><div><div class="eyebrow" data-t="eu_eyebrow"></div><h2 style="margin-top:8px" data-t="eu_title"></h2></div><p data-t="eu_sub"></p></div>
       <div class="eu" id="eu"></div>
     </div>
   </section>
 
   <section class="band" id="access">
     <div class="wrap">
-      <div class="sechead"><div><div class="eyebrow" data-t="acc_eyebrow"></div><h2 style="margin-top:.6rem" data-t="acc_title"></h2></div><p data-t="acc_sub"></p></div>
+      <div class="sechead"><div><div class="eyebrow" data-t="acc_eyebrow"></div><h2 style="margin-top:8px" data-t="acc_title"></h2></div><p data-t="acc_sub"></p></div>
       <div class="coop">
         <div class="plan main"><div class="eyebrow" data-t="c1_k"></div><h3 data-t="c1_t"></h3><p data-t="c1_p"></p><button class="btn btn-primary" type="button" data-open="request" data-format="pilot" data-t="cta_pilot"></button></div>
         <div class="plan"><div class="eyebrow" data-t="c2_k"></div><h3 data-t="c2_t"></h3><p data-t="c2_p"></p><button class="btn btn-ghost" type="button" data-open="request" data-format="subscription" data-t="c_btn"></button></div>
@@ -408,7 +439,7 @@ const T = {
 ru: {
   nav_decision: "Решение", nav_proof: "Точность", nav_seasons: "Сезоны", nav_access: "Доступ", login: "Войти",
   eyebrow: "Морской ветер · Северное море · прогноз на 3–4 дня",
-  h1a: "Остановки морских ветропарков — ", h1b: "за 3–4 дня до решения.",
+  h1a: "Остановки морских ветропарков — ", h1b: "за 3–4 дня до решения",
   lead: "BirdWatt заранее видит экологические остановки морских ветропарков — за 3–4 дня, пока официального решения ещё нет. Вы успеваете перестроить продажи, обслуживание и позиции на рынке.",
   cta_trial: "Попробовать 7 дней", cta_proof: "Как мы попадаем",
   last_signal: "Последний подтверждённый сигнал", pc_risk: (d) => `Наш риск за ${d} сут`, pc_decision: "Решение регулятора", pc_mw: "Мощность под угрозой", pc_window: (w) => `остановка ${w}`,
@@ -457,7 +488,7 @@ ru: {
 en: {
   nav_decision: "Decision", nav_proof: "Accuracy", nav_seasons: "Seasons", nav_access: "Access", login: "Sign in",
   eyebrow: "Offshore wind · North Sea · 3–4 days ahead",
-  h1a: "Offshore wind curtailments, ", h1b: "3–4 days before the decision.",
+  h1a: "Offshore wind curtailments, ", h1b: "3–4 days before the decision",
   lead: "BirdWatt sees environmental curtailments of offshore wind farms 3–4 days ahead, before any official decision exists. You have time to rearrange sales, maintenance and market positions.",
   cta_trial: "Try 7 days free", cta_proof: "See the hit rate",
   last_signal: "Last confirmed signal", pc_risk: (d) => `Our risk ${d} days ahead`, pc_decision: "Regulator decision", pc_mw: "Capacity at stake", pc_window: (w) => `curtailment ${w}`,
@@ -511,7 +542,7 @@ Object.assign(T, {
 de: {
   nav_decision: "Entscheidung", nav_proof: "Genauigkeit", nav_seasons: "Saisons", nav_access: "Zugang", login: "Anmelden", lang_label: "Sprache",
   eyebrow: "Offshore-Wind · Nordsee · 3–4 Tage im Voraus",
-  h1a: "Abschaltungen von Offshore-Windparks — ", h1b: "3–4 Tage vor der Entscheidung.",
+  h1a: "Abschaltungen von Offshore-Windparks — ", h1b: "3–4 Tage vor der Entscheidung",
   lead: "BirdWatt erkennt umweltbedingte Abschaltungen von Offshore-Windparks 3–4 Tage im Voraus, bevor es eine offizielle Entscheidung gibt. Sie haben Zeit, Verkäufe, Wartung und Marktpositionen umzustellen.",
   cta_trial: "7 Tage kostenlos testen", cta_proof: "Trefferquote ansehen",
   last_signal: "Letztes bestätigtes Signal", pc_risk: (d) => `Unser Risiko ${d} Tage vorher`, pc_decision: "Entscheidung der Behörde", pc_mw: "Gefährdete Leistung", pc_window: (w) => `Abschaltung ${w}`,
@@ -561,7 +592,7 @@ de: {
 nl: {
   nav_decision: "Besluit", nav_proof: "Nauwkeurigheid", nav_seasons: "Seizoenen", nav_access: "Toegang", login: "Inloggen", lang_label: "Taal",
   eyebrow: "Wind op zee · Noordzee · 3–4 dagen vooruit",
-  h1a: "Stilstand van windparken op zee — ", h1b: "3–4 dagen vóór het besluit.",
+  h1a: "Stilstand van windparken op zee — ", h1b: "3–4 dagen vóór het besluit",
   lead: "BirdWatt ziet ecologische stilstand van windparken op zee 3–4 dagen vooruit, nog voordat er een officieel besluit is. U heeft tijd om verkoop, onderhoud en marktposities aan te passen.",
   cta_trial: "7 dagen gratis proberen", cta_proof: "Bekijk de trefkans",
   last_signal: "Laatst bevestigde signaal", pc_risk: (d) => `Ons risico ${d} dagen vooraf`, pc_decision: "Besluit van de toezichthouder", pc_mw: "Vermogen op het spel", pc_window: (w) => `stilstand ${w}`,
@@ -611,7 +642,7 @@ nl: {
 fr: {
   nav_decision: "Décision", nav_proof: "Précision", nav_seasons: "Saisons", nav_access: "Accès", login: "Se connecter", lang_label: "Langue",
   eyebrow: "Éolien en mer · mer du Nord · 3–4 jours d’avance",
-  h1a: "Les arrêts des parcs éoliens en mer, ", h1b: "3 à 4 jours avant la décision.",
+  h1a: "Les arrêts des parcs éoliens en mer, ", h1b: "3 à 4 jours avant la décision",
   lead: "BirdWatt anticipe les arrêts environnementaux des parcs éoliens en mer 3 à 4 jours à l’avance, avant toute décision officielle. Vous avez le temps d’ajuster ventes, maintenance et positions de marché.",
   cta_trial: "Essai gratuit de 7 jours", cta_proof: "Voir le taux de réussite",
   last_signal: "Dernier signal confirmé", pc_risk: (d) => `Notre risque ${d} jours avant`, pc_decision: "Décision du régulateur", pc_mw: "Puissance en jeu", pc_window: (w) => `arrêt ${w}`,
@@ -661,7 +692,7 @@ fr: {
 sv: {
   nav_decision: "Beslut", nav_proof: "Precision", nav_seasons: "Säsonger", nav_access: "Åtkomst", login: "Logga in", lang_label: "Språk",
   eyebrow: "Havsbaserad vind · Nordsjön · 3–4 dagar i förväg",
-  h1a: "Stopp i havsbaserade vindparker — ", h1b: "3–4 dagar före beslutet.",
+  h1a: "Stopp i havsbaserade vindparker — ", h1b: "3–4 dagar före beslutet",
   lead: "BirdWatt ser miljöstopp för havsbaserade vindparker 3–4 dagar i förväg, innan något officiellt beslut finns. Ni hinner ställa om försäljning, underhåll och marknadspositioner.",
   cta_trial: "Prova gratis i 7 dagar", cta_proof: "Se träffsäkerheten",
   last_signal: "Senast bekräftade signal", pc_risk: (d) => `Vår risk ${d} dagar före`, pc_decision: "Myndighetens beslut", pc_mw: "Effekt som står på spel", pc_window: (w) => `stopp ${w}`,
@@ -711,7 +742,7 @@ sv: {
 pl: {
   nav_decision: "Decyzja", nav_proof: "Trafność", nav_seasons: "Sezony", nav_access: "Dostęp", login: "Zaloguj", lang_label: "Język",
   eyebrow: "Morska energetyka wiatrowa · Morze Północne · 3–4 dni naprzód",
-  h1a: "Wyłączenia morskich farm wiatrowych — ", h1b: "3–4 dni przed decyzją.",
+  h1a: "Wyłączenia morskich farm wiatrowych — ", h1b: "3–4 dni przed decyzją",
   lead: "BirdWatt przewiduje środowiskowe wyłączenia morskich farm wiatrowych z wyprzedzeniem 3–4 dni, zanim zapadnie oficjalna decyzja. Zdążycie przestawić sprzedaż, serwis i pozycje rynkowe.",
   cta_trial: "Wypróbuj 7 dni za darmo", cta_proof: "Zobacz trafność",
   last_signal: "Ostatni potwierdzony sygnał", pc_risk: (d) => `Nasze ryzyko ${d} dni wcześniej`, pc_decision: "Decyzja regulatora", pc_mw: "Moc zagrożona", pc_window: (w) => `wyłączenie ${w}`,
@@ -761,7 +792,7 @@ pl: {
 es: {
   nav_decision: "Decisión", nav_proof: "Precisión", nav_seasons: "Temporadas", nav_access: "Acceso", login: "Entrar", lang_label: "Idioma",
   eyebrow: "Eólica marina · mar del Norte · 3–4 días de antelación",
-  h1a: "Paradas de la eólica marina, ", h1b: "3–4 días antes de la decisión.",
+  h1a: "Paradas de la eólica marina, ", h1b: "3–4 días antes de la decisión",
   lead: "BirdWatt anticipa las paradas ambientales de los parques eólicos marinos con 3–4 días de antelación, antes de que exista una decisión oficial. Tiene tiempo para ajustar ventas, mantenimiento y posiciones de mercado.",
   cta_trial: "Probar 7 días gratis", cta_proof: "Ver la tasa de acierto",
   last_signal: "Última señal confirmada", pc_risk: (d) => `Nuestro riesgo ${d} días antes`, pc_decision: "Decisión del regulador", pc_mw: "Potencia en juego", pc_window: (w) => `parada ${w}`,
@@ -811,7 +842,7 @@ es: {
 it: {
   nav_decision: "Decisione", nav_proof: "Precisione", nav_seasons: "Stagioni", nav_access: "Accesso", login: "Accedi", lang_label: "Lingua",
   eyebrow: "Eolico offshore · Mare del Nord · 3–4 giorni prima",
-  h1a: "Gli arresti dell’eolico offshore, ", h1b: "3–4 giorni prima della decisione.",
+  h1a: "Gli arresti dell’eolico offshore, ", h1b: "3–4 giorni prima della decisione",
   lead: "BirdWatt prevede gli arresti ambientali dei parchi eolici offshore con 3–4 giorni di anticipo, prima che esista una decisione ufficiale. Avete il tempo di riorganizzare vendite, manutenzione e posizioni di mercato.",
   cta_trial: "Prova gratis per 7 giorni", cta_proof: "Guarda il tasso di successo",
   last_signal: "Ultimo segnale confermato", pc_risk: (d) => `Il nostro rischio ${d} giorni prima`, pc_decision: "Decisione del regolatore", pc_mw: "Potenza a rischio", pc_window: (w) => `arresto ${w}`,
@@ -861,7 +892,7 @@ it: {
 fi: {
   nav_decision: "Päätös", nav_proof: "Tarkkuus", nav_seasons: "Kaudet", nav_access: "Käyttö", login: "Kirjaudu", lang_label: "Kieli",
   eyebrow: "Merituulivoima · Pohjanmeri · 3–4 päivää etukäteen",
-  h1a: "Merituulipuistojen pysäytykset ", h1b: "3–4 päivää ennen päätöstä.",
+  h1a: "Merituulipuistojen pysäytykset ", h1b: "3–4 päivää ennen päätöstä",
   lead: "BirdWatt näkee merituulipuistojen ympäristöperusteiset pysäytykset 3–4 päivää etukäteen, ennen kuin virallista päätöstä on. Ehditte järjestää myynnin, huollon ja markkinapositiot uudelleen.",
   cta_trial: "Kokeile 7 päivää maksutta", cta_proof: "Katso osumatarkkuus",
   last_signal: "Viimeisin vahvistettu signaali", pc_risk: (d) => `Riskimme ${d} päivää ennen`, pc_decision: "Viranomaisen päätös", pc_mw: "Vaarassa oleva teho", pc_window: (w) => `pysäytys ${w}`,
@@ -911,7 +942,7 @@ fi: {
 da: {
   nav_decision: "Beslutning", nav_proof: "Præcision", nav_seasons: "Sæsoner", nav_access: "Adgang", login: "Log ind", lang_label: "Sprog",
   eyebrow: "Havvind · Nordsøen · 3–4 dage i forvejen",
-  h1a: "Stop i havvindmølleparker — ", h1b: "3–4 dage før beslutningen.",
+  h1a: "Stop i havvindmølleparker — ", h1b: "3–4 dage før beslutningen",
   lead: "BirdWatt ser miljøstop af havvindmølleparker 3–4 dage i forvejen, før der findes en officiel beslutning. I når at omlægge salg, vedligehold og markedspositioner.",
   cta_trial: "Prøv gratis i 7 dage", cta_proof: "Se træfsikkerheden",
   last_signal: "Seneste bekræftede signal", pc_risk: (d) => `Vores risiko ${d} dage før`, pc_decision: "Myndighedens beslutning", pc_mw: "Effekt på spil", pc_window: (w) => `stop ${w}`,
@@ -961,7 +992,7 @@ da: {
 nb: {
   nav_decision: "Beslutning", nav_proof: "Presisjon", nav_seasons: "Sesonger", nav_access: "Tilgang", login: "Logg inn", lang_label: "Språk",
   eyebrow: "Havvind · Nordsjøen · 3–4 dager i forveien",
-  h1a: "Stans i havvindparker — ", h1b: "3–4 dager før vedtaket.",
+  h1a: "Stans i havvindparker — ", h1b: "3–4 dager før vedtaket",
   lead: "BirdWatt ser miljøstans av havvindparker 3–4 dager i forveien, før det finnes et offisielt vedtak. Dere rekker å legge om salg, vedlikehold og markedsposisjoner.",
   cta_trial: "Prøv gratis i 7 dager", cta_proof: "Se treffsikkerheten",
   last_signal: "Siste bekreftede signal", pc_risk: (d) => `Vår risiko ${d} dager før`, pc_decision: "Myndighetens vedtak", pc_mw: "Effekt som står på spill", pc_window: (w) => `stans ${w}`,
@@ -1011,7 +1042,7 @@ nb: {
 pt: {
   nav_decision: "Decisão", nav_proof: "Precisão", nav_seasons: "Estações", nav_access: "Acesso", login: "Entrar", lang_label: "Idioma",
   eyebrow: "Eólica offshore · Mar do Norte · 3–4 dias de antecedência",
-  h1a: "Paragens da eólica offshore, ", h1b: "3–4 dias antes da decisão.",
+  h1a: "Paragens da eólica offshore, ", h1b: "3–4 dias antes da decisão",
   lead: "A BirdWatt antecipa as paragens ambientais de parques eólicos offshore com 3–4 dias de antecedência, antes de existir uma decisão oficial. Tem tempo para ajustar vendas, manutenção e posições de mercado.",
   cta_trial: "Experimentar 7 dias grátis", cta_proof: "Ver a taxa de acerto",
   last_signal: "Último sinal confirmado", pc_risk: (d) => `O nosso risco ${d} dias antes`, pc_decision: "Decisão do regulador", pc_mw: "Potência em risco", pc_window: (w) => `paragem ${w}`,
@@ -1279,11 +1310,29 @@ const TRD = {
   pt: { tr_h: "Com e sem BirdWatt: rendimento de um trader", tr_n: "Um trader com 100 000 € compra as horas de cada noite com sinal «comprar antecipadamente» ao preço normal e vende-as no leilão day-ahead. Um trader comum faz o mesmo número de operações em noites da época ao acaso. Acumulado, milhares de €.", tr_k: "milhares de €", tr_k1: (c) => `com BirdWatt; prudente (o mercado antecipou metade do prémio) — ${c}`, tr_k2: (lo, hi) => `trader comum, mediana; 80% dos resultados entre ${lo} e ${hi}`, tr_k3: (d, o) => `noites com sinal sem paragem — mesmo assim ${d} €/MWh face ao normal (outras noites ${o} €)`, tr_bw: "Com BirdWatt", tr_caut: "Cenário prudente", tr_med: "Trader comum (mediana)", tr_band: "80% dos resultados sem sinal", tr_period: (a, b, n, l, u) => `Período: ${a} — ${b} · operações com sinal: ${n}${l ? ` · do registo ao vivo: ${l}` : ''} · atualizado ${u}. A curva atualiza-se após cada nova noite.`, kp_period: (a, b, n, u) => `Período: ${a} — ${b} · incl. ${n} noites do diário ao vivo · atualizado ${u}. As novas noites entram automaticamente.`, lead_d: (n) => `previsão a ${n} d`, tr_today: "hoje", tr_ahead: (d) => `temporada em curso — até ${d}`, nav_profit: "Rendimento", pf_eyebrow: "Resultado histórico", tr_note: "Estimativa em papel: compra ao preço das noites vizinhas, venda no leilão day-ahead, comissão 1 €/MWh, sem alavancagem; sem liquidez nem instrumentos. Resultados passados não garantem resultados futuros." },
 };
 Object.entries(TRD).forEach(([L, o]) => { if (T[L]) Object.assign(T[L], o); });
+// первый экран и межсезонье (13 языков)
+const HERO = {
+  ru: { sc_title: (s) => `${s}: риск каждой ночи за 3 дня и реальные остановки`, dec_off: (d) => `Межсезонье: решения на ближайшие ночи возобновятся ${d}. Прошлые сигналы — в журнале ниже.` },
+  en: { sc_title: (s) => `${s}: risk for every night 3 days ahead, and actual curtailments`, dec_off: (d) => `Off-season: decisions for the coming nights resume on ${d}. Past signals are in the log below.` },
+  de: { sc_title: (s) => `${s}: Risiko jeder Nacht 3 Tage im Voraus und tatsächliche Abschaltungen`, dec_off: (d) => `Zwischensaison: Entscheidungen für die kommenden Nächte gibt es wieder ab ${d}. Frühere Signale stehen im Protokoll unten.` },
+  nl: { sc_title: (s) => `${s}: risico per nacht 3 dagen vooraf en werkelijke stilleggingen`, dec_off: (d) => `Tussenseizoen: besluiten voor de komende nachten hervatten op ${d}. Eerdere signalen staan in het logboek hieronder.` },
+  fr: { sc_title: (s) => `${s} : risque de chaque nuit 3 jours avant et arrêts réels`, dec_off: (d) => `Intersaison : les décisions pour les prochaines nuits reprennent le ${d}. Les signaux passés sont dans le journal ci-dessous.` },
+  sv: { sc_title: (s) => `${s}: risk för varje natt 3 dagar i förväg och faktiska stopp`, dec_off: (d) => `Mellansäsong: beslut för kommande nätter återupptas ${d}. Tidigare signaler finns i loggen nedan.` },
+  da: { sc_title: (s) => `${s}: risiko for hver nat 3 dage før og faktiske stop`, dec_off: (d) => `Uden for sæsonen: beslutninger for de kommende nætter genoptages ${d}. Tidligere signaler står i loggen nedenfor.` },
+  nb: { sc_title: (s) => `${s}: risiko for hver natt 3 dager før og faktiske stanser`, dec_off: (d) => `Utenfor sesong: beslutninger for de kommende nettene gjenopptas ${d}. Tidligere signaler står i loggen nedenfor.` },
+  fi: { sc_title: (s) => `${s}: jokaisen yön riski 3 päivää etukäteen ja toteutuneet pysäytykset`, dec_off: (d) => `Sesonkien välissä: tulevien öiden päätökset jatkuvat ${d}. Aiemmat signaalit ovat alla olevassa lokissa.` },
+  pl: { sc_title: (s) => `${s}: ryzyko każdej nocy 3 dni wcześniej i rzeczywiste wyłączenia`, dec_off: (d) => `Poza sezonem: decyzje na najbliższe noce wrócą ${d}. Wcześniejsze sygnały są w dzienniku poniżej.` },
+  es: { sc_title: (s) => `${s}: riesgo de cada noche 3 días antes y paradas reales`, dec_off: (d) => `Fuera de temporada: las decisiones para las próximas noches se reanudan el ${d}. Las señales anteriores están en el registro de abajo.` },
+  it: { sc_title: (s) => `${s}: rischio di ogni notte 3 giorni prima e fermi reali`, dec_off: (d) => `Fuori stagione: le decisioni per le prossime notti riprendono il ${d}. I segnali passati sono nel registro qui sotto.` },
+  pt: { sc_title: (s) => `${s}: risco de cada noite 3 dias antes e paragens reais`, dec_off: (d) => `Fora de época: as decisões para as próximas noites retomam a ${d}. Os sinais anteriores estão no registo abaixo.` },
+};
+Object.entries(HERO).forEach(([L, o]) => { if (T[L]) Object.assign(T[L], o); });
 const locale = () => (LANGS.find((l) => l[0] === lang) || LANGS[0])[2];
 const fmt = (n, d = 0) => (n == null ? "—" : new Intl.NumberFormat(locale(), { maximumFractionDigits: d, minimumFractionDigits: d }).format(n));
 const pct = (x) => (x == null ? "—" : `${Math.round(x * 100)}%`);
 const sign = (n) => (n == null ? "—" : `${n > 0 ? "+" : ""}${fmt(n, 1)}`);
 const dayLabel = (iso, wd) => new Intl.DateTimeFormat(locale(), wd ? { weekday: "short", day: "numeric", month: "short", timeZone: "UTC" } : { day: "numeric", month: "long", timeZone: "UTC" }).format(new Date(iso + "T12:00:00Z"));
+const cap1 = (x) => (x ? x[0].toUpperCase() + x.slice(1) : x);
 const el = (tag, cls, text) => { const x = document.createElement(tag); if (cls) x.className = cls; if (text != null) x.textContent = text; return x; };
 const NS = "http://www.w3.org/2000/svg";
 const sv = (tag, attrs, parent) => { const x = document.createElementNS(NS, tag); Object.entries(attrs || {}).forEach(([k, v]) => x.setAttribute(k, v)); if (parent) parent.append(x); return x; };
@@ -1297,19 +1346,49 @@ function applyText() {
   sel.value = lang; sel.setAttribute("aria-label", t("lang_label"));
 }
 
-/* ---------------- первый экран: последний подтверждённый сигнал ---------------- */
+/* ---------------- первый экран: последний сезон ночь за ночью и последний подтверждённый сигнал ---------------- */
+const seasonOrder = (a, b) => (a.slice(0, 4) + (a.endsWith("S") ? "0" : "1") < b.slice(0, 4) + (b.endsWith("S") ? "0" : "1") ? -1 : 1);
 function renderProofCard() {
-  const hit = [...DATA.log].reverse().find((r) => r.verdict === "hit");
-  if (!hit) return;
-  const [d, w] = hit.part.split(" ");
-  document.getElementById("pc-when").textContent = `${dayLabel(d)} · ${w === "утро" ? t("morn") : t("eve")}`;
-  document.getElementById("pc-verdict").textContent = t("verdicts").hit;
-  document.getElementById("pc-risk-l").textContent = t("pc_risk")(hit.lead);
-  document.getElementById("pc-risk").textContent = pct(hit.risk);
-  document.getElementById("pc-window").textContent = t("pc_window")(hit.window);
-  const f = DATA.next.find((r) => r.part === hit.part);
-  document.getElementById("pc-mw").textContent = f ? `${fmt(f.mw)} MW` : "—";
+  const box = document.getElementById("sc-chart"), tip = document.getElementById("sc-tip"), call = document.getElementById("sc-call");
+  box.replaceChildren(); call.hidden = true;
+  const keys = Object.keys(DATA.seasons || {}).sort(seasonOrder); if (!keys.length) return;
+  const k = keys[keys.length - 1], rows = DATA.seasons[k], sname = `${k.endsWith("S") ? t("spring") : t("autumn")} ${k.slice(0, 4)}`;
+  document.getElementById("sc-title").textContent = t("sc_title")(sname[0].toUpperCase() + sname.slice(1));
+  const W = Math.max(300, box.clientWidth || 1100), narrow = W < 640, H = narrow ? 170 : 300, m = { t: narrow ? 12 : 92, b: 24, r: 34 };
+  const step = (W - m.r) / rows.length, Y = (v) => H - m.b - v * (H - m.t - m.b);
+  const svg = sv("svg", { viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": document.getElementById("sc-title").textContent }, box);
+  sv("line", { x1: 0, x2: W - m.r, y1: Y(0), y2: Y(0), stroke: "var(--line)" }, svg);
+  sv("line", { x1: 0, x2: W - m.r, y1: Y(.9), y2: Y(.9), stroke: "var(--signal)", "stroke-dasharray": "3 4", opacity: ".8" }, svg);
+  sv("text", { x: W - m.r + 6, y: Y(.9) + 4 }, svg).textContent = "90%";
+  sv("text", { x: W - m.r + 6, y: Y(0) + 4 }, svg).textContent = "0";
+  const mfmt = new Intl.DateTimeFormat(locale(), { month: narrow ? "short" : "long", timeZone: "UTC" });
+  let prevM = null;
+  rows.forEach(([night, eve, r, dec], j) => {
+    const x = j * step, mo = night.slice(0, 7);
+    if (mo !== prevM) { prevM = mo; sv("line", { x1: x, x2: x, y1: Y(0), y2: Y(0) + 4, stroke: "var(--muted)" }, svg);
+      sv("text", { x: x + 4, y: H - 4 }, svg).textContent = mfmt.format(new Date(night + "T12:00:00Z")); }
+    const h = Math.max(1, Y(0) - Y(r)), w = Math.max(1, step * .7);
+    const b = sv("rect", { x: x.toFixed(2), y: (Y(0) - h).toFixed(1), width: w.toFixed(2), height: h.toFixed(1), rx: Math.min(1, w / 2), fill: r >= .9 ? "var(--signal)" : "var(--line)" }, svg);
+    if (dec) sv("circle", { cx: (x + w / 2).toFixed(1), cy: (Y(0) - h - 6).toFixed(1), r: narrow ? 2.6 : 3.4, fill: "var(--stop)", stroke: "var(--surface)", "stroke-width": 1.2 }, svg);
+    b.addEventListener("mousemove", (ev) => tipAt(tip, ev, [`${dayLabel(night, true)} · ${eve ? t("eve") : t("morn")}`, `${t("f_risk")}: ${pct(r)}${dec ? " · " + t("lg_stop") : ""}`]));
+    b.addEventListener("mouseleave", () => { tip.style.display = "none"; });
+  });
+  // последний подтверждённый сигнал: выноска над своей ночью и шкала «за сколько суток»
+  const hit = [...DATA.log].reverse().find((r) => r.verdict === "hit"), foot = document.getElementById("sc-foot");
+  foot.hidden = !hit; if (!hit) return;
+  const [d, w] = hit.part.split(" "), j = rows.findIndex((r) => r[0] === d && r[1] === (w === "вечер" ? 1 : 0)), when = `${dayLabel(d)} · ${w === "утро" ? t("morn") : t("eve")}`;
+  if (j >= 0) {
+    const x = j * step + step * .35, r = rows[j][2], topY = Y(0) - Math.max(1, Y(0) - Y(r)) - (rows[j][3] ? 12 : 4);
+    if (!narrow) sv("line", { x1: x, x2: x, y1: 60, y2: topY, stroke: "var(--ink)", "stroke-width": 1 }, svg);
+    call.replaceChildren(el("b", null, when), el("span", "verdict v-hit", cap1(t("verdicts").hit))); call.hidden = false;
+    call.style.left = narrow ? "" : `${(x / W) * 100}%`; call.style.transform = narrow ? "" : (x > W * .6 ? "translateX(calc(-100% + 1px))" : "translateX(-1px)");
+  }
+  const ruler = document.getElementById("sc-ruler"); ruler.replaceChildren();
+  const tick = (cls, lab, val) => { const s = el("span", `tk ${cls}`); s.append(el("i"), el("span", null, lab)); if (val) s.append(el("b", null, val)); return s; };
+  for (let i = hit.lead; i >= 1; i--) { ruler.append(tick(i === hit.lead ? "on" : "", `D‑${i}`, i === hit.lead ? `${t("f_risk")} ${pct(hit.risk)}` : "")); ruler.append(el("span", "seg")); }
+  ruler.append(tick("stop", dayLabel(d), t("pc_window")(hit.window)));
 }
+let scW = 0; window.addEventListener("resize", () => { const w = document.getElementById("sc-chart").clientWidth; if (DATA && Math.abs(w - scW) > 40) { scW = w; renderProofCard(); } });
 
 /* ---------------- итог: решения на ближайшие ночи ---------------- */
 function renderDecision() {
@@ -1328,7 +1407,12 @@ function renderDecision() {
     const v = el("div", `bigv ${r.action}`, t(`v_${r.action}`));
     row.append(when, facts, v); box.append(row);
   });
-  if (!LIVE) {
+  if (!DATA.next.length) {
+    const now = new Date(), mo = now.getUTCMonth() + 1, y = now.getUTCFullYear() + (mo === 12 ? 1 : 0);
+    const resume = mo >= 6 && mo <= 8 ? `${y}-09-01` : `${y}-03-01`;
+    const off = el("div", "offnote"); const b = el("button", "btn btn-primary", t("cta_pilot")); b.type = "button";
+    b.addEventListener("click", () => openRequest("pilot")); off.append(el("p", null, t("dec_off")(dayLabel(resume))), b); box.append(off);
+  } else if (!LIVE) {
     box.querySelectorAll(".night").forEach((n) => { n.style.filter = "blur(5px)"; n.setAttribute("aria-hidden", "true"); });
     const lock = el("div", "lock"), inner = el("div"); const p = el("p", null, t("lock_p"));
     const b = el("button", "btn btn-primary", t("cta_pilot")); b.type = "button";
@@ -1474,9 +1558,9 @@ function renderLog() {
   const last = {}; DATA.log.filter((r) => r.verdict === "pending").forEach((r) => { if (!last[r.part] || r.issued > last[r.part].issued) last[r.part] = r; });
   const pend = Object.values(last).sort((a, b) => (a.part.slice(0, 10) + (a.part.endsWith("утро") ? "0" : "1") < b.part.slice(0, 10) + (b.part.endsWith("утро") ? "0" : "1") ? -1 : 1));
   [...done, ...(pend.length && done.length ? [{ sep: true }] : []), ...pend].forEach((r) => {
-    if (r.sep) { const sp = el("div", "logrow"); sp.style.cssText = "font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;padding-top:14px"; sp.append(el("span", null, `${t("verdicts").pending || ""} · ${pend.length}`)); box.append(sp); return; }
+    if (r.sep) { const sp = el("div", "logrow"); sp.style.cssText = "font-size:12px;color:var(--muted);padding-top:16px"; sp.append(el("span", null, `${cap1(t("verdicts").pending || "")} · ${pend.length}`)); box.append(sp); return; }
     const [d, w] = r.part.split(" "), row = el("div", "logrow");
-    row.append(el("span", null, `${dayLabel(d, true)} · ${w === "утро" ? t("morn") : t("eve")} · ${t("lead_d")(r.lead)}`), el("span", "num mono", pct(r.risk)), el("span", `verdict v-${r.verdict}`, t("verdicts")[r.verdict] || r.verdict));
+    row.append(el("span", null, `${dayLabel(d, true)} · ${w === "утро" ? t("morn") : t("eve")} · ${t("lead_d")(r.lead)}`), el("span", "num mono", pct(r.risk)), el("span", `verdict v-${r.verdict}`, cap1(t("verdicts")[r.verdict] || r.verdict)));
     box.append(row);
   });
   if (Date.now() - logTouched > 60000) box.scrollTop = 0;
@@ -1518,9 +1602,9 @@ function renderEurope() {
   const order = ["NL", "DE", "BE", "DK", "GB", "FR", "NO"];
   DATA.europe.filter((r) => r.night === n0).sort((a, b) => order.indexOf(a.country) - order.indexOf(b.country)).forEach((r) => {
     const c = el("div", "c"), col = r.risk === "high" ? "var(--signal)" : r.risk === "elevated" ? "var(--cobalt)" : "var(--muted)";
-    const idx = el("span", "idx", `${pct(r.index)} · ${t("risk_l")[r.risk]}`); idx.style.color = col;
+    const idx = el("span", "idx", r.index == null ? t("risk_l")[r.risk] : `${pct(r.index)} · ${t("risk_l")[r.risk]}`); idx.style.color = col;
     c.append(el("span", "eyebrow", dayLabel(r.night, true)), el("b", null, r.country), idx,
-      el("span", "muted", r.eur6h == null ? t("eu_none") : `€${fmt(r.eur6h / 1e6, 1)}M ${t("eu_6h")}`));
+      el("span", "muted", r.eur6h == null ? t("eu_none") : `${r.eur6h >= 1e5 ? `${fmt(r.eur6h / 1e6, 1)} ${t("meur")}` : `${fmt(r.eur6h / 1e3)} ${t("tr_k")}`} ${t("eu_6h")}`));
     box.append(c);
   });
 }
