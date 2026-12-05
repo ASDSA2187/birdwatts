@@ -305,6 +305,7 @@ header.top { background: var(--nav-glass); border-bottom-color: var(--line); }
 .hero-photo img { width: 100%; height: 100%; object-fit: cover; object-position: 30% 50%; }
 .hero-3d { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity .8s ease; }
 .hero-3d.on { opacity: 1; }
+video.hero-3d { object-fit: cover; object-position: 30% 50%; }
 @media (prefers-reduced-motion: reduce) { .hero-3d { display: none; } }
 .hero-scrim { position: absolute; inset: 0; z-index: -1;
   background: linear-gradient(to right, transparent 38%, color-mix(in oklab, var(--shade) 62%, transparent) 70%), linear-gradient(to bottom, transparent 78%, var(--paper)); }
@@ -325,6 +326,13 @@ header.top { background: var(--nav-glass); border-bottom-color: var(--line); }
 .hero-log .sig { display: flex; align-items: center; gap: 8px; font-size: .875rem; color: var(--muted); white-space: nowrap; }
 .hero-log .sig.on { color: var(--ink); font-weight: 500; }
 .hero-log .sig i { width: 8px; height: 8px; border-radius: 50%; background: var(--stop); flex: none; }
+.hero-log .when b { white-space: nowrap; }
+/* узкий экран: сигнал — второй строкой под датой, иначе длинные подписи сжимают дату в столбик */
+@media (max-width: 600px) {
+  .hero-log li { grid-template-columns: minmax(0, 1fr) auto; row-gap: 6px; }
+  .hero-log .sig { grid-column: 1; grid-row: 2; }
+  .hero-log .v { grid-column: 2; grid-row: 1 / span 2; min-width: 0; text-align: right; }
+}
 .hero-log .v { font-size: .875rem; color: var(--muted); min-width: 7.5rem; }
 .hero-log .v.hit { color: var(--stop); }
 @media (max-width: 900px) {
@@ -408,7 +416,21 @@ footer { background: var(--shade); border-top: 1px solid var(--line); }
   <section class="hero" id="top">
     <div class="hero-photo" data-slot="hero"><img src="v2-sea.jpg" srcset="v2-sea-960.jpg 960w, v2-sea.jpg 2400w" sizes="100vw" width="2400" height="1510" alt="Offshore wind farm in a deep blue sea, seen from beside a turbine rotor"></div>
     <div class="hero-scrim" aria-hidden="true"></div>
-    <script type="module" src="v2-hero3d.js"></script>
+    <script type="module">
+      // заставка: живое 3D, где есть WebGL2 и широкий экран; иначе — видео той же сцены; при «уменьшить движение» и экономии трафика — фото
+      const host = document.querySelector(".hero-photo"), wide = matchMedia("(min-width: 901px)").matches;
+      const gl = () => { try { return !!document.createElement("canvas").getContext("webgl2"); } catch { return false; } };
+      if (host && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        if (wide && gl()) import("./v2-hero3d.js");
+        else if (!navigator.connection?.saveData) {
+          const v = document.createElement("video");
+          Object.assign(v, { muted: true, loop: true, autoplay: true, playsInline: true, className: "hero-3d", src: wide ? "v2-hero.mp4" : "v2-hero-960.mp4" });
+          v.setAttribute("aria-hidden", "true");
+          v.addEventListener("playing", () => v.classList.add("on"), { once: true });
+          host.append(v);
+        }
+      }
+    </script>
     <div class="wrap hero-grid">
       <div class="hero-copy">
         <h1><span data-t="h1a"></span><span class="line2" data-t="h1b"></span></h1>
