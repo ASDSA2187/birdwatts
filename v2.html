@@ -418,7 +418,6 @@ video.hero-3d { object-fit: cover; object-position: 35% 0%; }
 .fl-lab i { width: 14px; height: 2px; border-radius: 1px; background: var(--c); flex: none; }
 .fl-lab[data-k="av"] i { background: repeating-linear-gradient(90deg, var(--c) 0 4px, transparent 4px 7px); }
 .fl-lab[data-k="mw"] { --c: var(--c-mw); } .fl-lab[data-k="av"] { --c: var(--c-av); } .fl-lab[data-k="px"] { --c: var(--c-px); } .fl-lab[data-k="sig"] { --c: var(--c-sig); }
-.fl-lab[data-k="sig"] { left: calc(200 / 1000 * 100% + 14px); }
 .fl-n { position: absolute; top: -4px; left: calc(var(--x) / 1000 * 100%); transform: translate(-50%, -100%); width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; font-size: .75rem; font-weight: 600; color: var(--paper); background: var(--ink-2); }
 .fl-steps { position: relative; list-style: none; margin: 20px 0 0; padding: 0; height: 6rem; }
 .fl-steps li { position: absolute; left: calc(var(--x) / 1000 * 100%); max-width: var(--w); padding-left: 10px; }
@@ -428,7 +427,6 @@ video.hero-3d { object-fit: cover; object-position: 35% 0%; }
   .fl-plot { height: 260px; }
   .fl-mill { left: 54%; }
   .fl-lab { font-size: .8125rem; }
-  .fl-lab[data-k="sig"] { left: 0; }
   .fl-steps { height: auto; display: grid; gap: 12px; counter-reset: fl; margin-top: 28px; }
   .fl-steps li { position: relative; left: auto; max-width: none; padding: 0 0 0 34px; counter-increment: fl; }
   .fl-steps li::before { content: counter(fl); position: absolute; left: 0; top: 0; width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; font-size: .75rem; font-weight: 600; color: var(--paper); background: var(--ink-2); }
@@ -516,9 +514,9 @@ footer { background: var(--shade); border-top: 1px solid var(--line); }
           <path class="fl-base" d="M0 280 H1000"/>
           <path class="fl-guide" d="M200 0 V280 M380 0 V280 M540 0 V280"/>
           <path class="fl-l fl-off" d="M0 240 H200"/>
-          <path class="fl-l fl-mw" d="M0 60 H400 C450 60 460 280 500 280 H580 C620 280 630 60 680 60 H1000"/><path class="fl-l fl-av" d="M0 120 H1000"/><path class="fl-l fl-px" d="M0 200 H445 C482 200 472 40 540 40 C608 40 598 200 635 200 H1000"/><path class="fl-l fl-sig" d="M200 240 H1000"/>
-          <g mask="url(#fl-mask)"><path class="fl-p fl-mw" d="M0 60 H400 C450 60 460 280 500 280 H580 C620 280 630 60 680 60 H1000" pathLength="1000" style="--dur:2.6s"/><path class="fl-p fl-px" d="M0 200 H445 C482 200 472 40 540 40 C608 40 598 200 635 200 H1000" pathLength="1000" style="--dur:3.6s"/><path class="fl-p fl-sig" d="M200 240 H1000" pathLength="1000" style="--dur:2.2s"/></g>
-          <path class="fl-p fl-av" d="M0 120 H1000" pathLength="1000" style="--dur:3.1s"/>
+          <path class="fl-l fl-mw" d="M0 60 H400 C450 60 460 280 500 280 H580 C620 280 630 60 680 60 H1000"/><path class="fl-l fl-av" d="M0 120 H1000"/><path class="fl-l fl-px" d="M0 200 H445 C482 200 472 40 540 40 C608 40 598 200 635 200 H1000"/><path class="fl-l fl-sig" d="M200 240 C340 240 470 95 540 95 C595 95 590 240 640 240 H1000"/>
+          <g mask="url(#fl-mask)"><path class="fl-p fl-mw" d="M0 60 H400 C450 60 460 280 500 280 H580 C620 280 630 60 680 60 H1000" pathLength="1000" style="--dur:2.6s"/><path class="fl-p fl-px" d="M0 200 H445 C482 200 472 40 540 40 C608 40 598 200 635 200 H1000" pathLength="1000" style="--dur:3.6s"/></g>
+          <path class="fl-p fl-av" d="M0 120 H1000" pathLength="1000" style="--dur:3.1s"/><path class="fl-p fl-sig" d="M200 240 C340 240 470 95 540 95 C595 95 590 240 640 240 H1000" pathLength="1000" style="--dur:2.2s"/>
           <circle class="fl-dot" cx="200" cy="240" r="5"/>
         </svg>
           <svg class="fl-mill" viewBox="0 0 40 100" aria-hidden="true" focusable="false">
