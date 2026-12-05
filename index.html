@@ -305,7 +305,7 @@ header.top { background: var(--nav-glass); border-bottom-color: var(--line); }
 .hero-photo img { width: 100%; height: 100%; object-fit: cover; object-position: 30% 50%; }
 .hero-3d { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity .8s ease; }
 .hero-3d.on { opacity: 1; }
-video.hero-3d { object-fit: cover; object-position: 75% 0%; }
+video.hero-3d { object-fit: cover; object-position: 35% 0%; }
 @media (prefers-reduced-motion: reduce) { .hero-3d { display: none; } }
 .hero-scrim { position: absolute; inset: 0; z-index: -1;
   background: linear-gradient(to right, transparent 38%, color-mix(in oklab, var(--shade) 62%, transparent) 70%), linear-gradient(to bottom, transparent 78%, var(--paper)); }
@@ -417,7 +417,7 @@ footer { background: var(--shade); border-top: 1px solid var(--line); }
     <div class="hero-photo" data-slot="hero"><img src="v2-sea.jpg" srcset="v2-sea-960.jpg 960w, v2-sea.jpg 2400w" sizes="100vw" width="2400" height="1510" alt="Offshore wind farm in a deep blue sea, seen from beside a turbine rotor"></div>
     <div class="hero-scrim" aria-hidden="true"></div>
     <script type="module">
-      // заставка — видео (ролик из купленного фото, петля 5,5 с); при «уменьшить движение» и экономии трафика остаётся фото
+      // заставка — видео (ролик Kling, метки «AI» и «KlingAI» срезаны, петля 4,5 с); при «уменьшить движение» и экономии трафика остаётся фото
       const host = document.querySelector(".hero-photo");
       if (host && !matchMedia("(prefers-reduced-motion: reduce)").matches && !navigator.connection?.saveData) {
         const v = document.createElement("video");
