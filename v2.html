@@ -1,5 +1,6 @@
 <meta charset="utf-8">
 <title>BirdWatt</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -74,7 +75,7 @@ nav.links a:hover { color: var(--cobalt); }
 .btn-ghost { background: transparent; color: var(--ink); border-color: var(--line); }
 .btn-ghost:hover { border-color: var(--ink); }
 .btn-sm { padding: 8px 16px; font-size: .875rem; }
-.navlink { color: var(--ink); text-decoration: none; font-size: .875rem; font-weight: 500; }
+.navlink { color: var(--ink); text-decoration: none; font-size: .875rem; font-weight: 500; white-space: nowrap; }
 .navlink:hover { color: var(--cobalt); }
 .trialchip { font: 500 .75rem var(--f-mono); padding: 4px 12px; border-radius: 8px; background: var(--fill); color: var(--ink); border: 0; }
 @media (max-width: 52rem) { nav.links { display: none; } }
@@ -382,6 +383,51 @@ video.hero-3d { object-fit: cover; object-position: 35% 0%; }
   .sy-card { position: static; transform: none; }
 }
 
+/* ночь остановки: условная схема — линии на шкале событий, импульсы гаснут после остановки */
+.fl { margin: 0; --c-mw: var(--ink); --c-av: var(--muted); --c-px: var(--cobalt); --c-sig: var(--stop); }
+.fl-plot { position: relative; height: clamp(240px, 26vw, 320px); }
+.fl-svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.fl-svg path { fill: none; }
+.fl-base { stroke: var(--line); stroke-width: 1; vector-effect: non-scaling-stroke; }
+.fl-guide { stroke: var(--line); stroke-width: 1; vector-effect: non-scaling-stroke; }
+.fl-l { stroke-width: 2; vector-effect: non-scaling-stroke; stroke-linecap: round; }
+.fl-l.fl-mw { stroke: var(--c-mw); opacity: .75; } .fl-l.fl-av { stroke: var(--c-av); }
+.fl-l.fl-px { stroke: var(--c-px); } .fl-l.fl-sig { stroke: var(--c-sig); }
+.fl-l.fl-off { stroke: var(--c-sig); opacity: .3; stroke-dasharray: 4 6; }
+.fl-dot { fill: var(--c-sig); stroke: var(--paper); stroke-width: 3; vector-effect: non-scaling-stroke; }
+/* импульс: короткий светлый отрезок, повторяется каждые 250 из 1000 долей длины и бежит к концу линии */
+.fl-p { stroke-width: 4; stroke-linecap: round; stroke-dasharray: 14 236; opacity: 0; }
+.fl-p.fl-mw { stroke: var(--c-mw); } .fl-p.fl-av { stroke: var(--ink-2); } .fl-p.fl-px { stroke: var(--cobalt-hi); } .fl-p.fl-sig { stroke: var(--c-sig); }
+.fl.run .fl-p { opacity: 1; filter: drop-shadow(0 0 4px currentColor); animation: fl-run var(--dur) linear infinite; }
+@keyframes fl-run { from { stroke-dashoffset: 0; } to { stroke-dashoffset: -250; } }
+.fl-mill { position: absolute; left: 54%; bottom: calc(20 / 300 * 100%); height: calc(275 / 300 * 100%); transform: translateX(-50%); overflow: visible; }
+.fl-tower, .fl-rotor { fill: var(--ink-2); }
+.fl-rotor { transform-origin: 20px 20px; }
+.fl.run .fl-rotor { animation: fl-spin 4s linear infinite; }
+@keyframes fl-spin { to { transform: rotate(360deg); } }
+.fl-lab { position: absolute; left: 0; top: calc(var(--y) / 300 * 100%); transform: translateY(calc(-100% - 6px)); display: flex; align-items: center; gap: 8px; font-size: .875rem; color: var(--ink-2); white-space: nowrap; }
+.fl-lab span { background: var(--paper); padding: 0 6px 0 2px; border-radius: 4px; }
+.fl-lab i { width: 14px; height: 2px; border-radius: 1px; background: var(--c); flex: none; }
+.fl-lab[data-k="mw"] { --c: var(--c-mw); } .fl-lab[data-k="av"] { --c: var(--c-av); } .fl-lab[data-k="px"] { --c: var(--c-px); } .fl-lab[data-k="sig"] { --c: var(--c-sig); }
+.fl-lab[data-k="sig"] { left: calc(200 / 1000 * 100% + 14px); }
+.fl-n { position: absolute; top: -4px; left: calc(var(--x) / 1000 * 100%); transform: translate(-50%, -100%); width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; font-size: .75rem; font-weight: 600; color: var(--paper); background: var(--ink-2); }
+.fl-steps { position: relative; list-style: none; margin: 20px 0 0; padding: 0; height: 4.5rem; }
+.fl-steps li { position: absolute; left: calc(var(--x) / 1000 * 100%); max-width: 20%; }
+/* этап 2 стоит близко к этапу 3: его подпись заканчивается у своей линии */
+.fl-steps li:nth-child(2) { transform: translateX(-100%); text-align: right; padding-right: 12px; }
+.fl-steps b { display: block; font-weight: 500; }
+.fl-steps span { display: block; font-size: .875rem; color: var(--muted); }
+@media (max-width: 760px) {
+  .fl-plot { height: 260px; }
+  .fl-mill { left: 54%; }
+  .fl-lab { font-size: .8125rem; }
+  .fl-lab[data-k="sig"] { left: 0; }
+  .fl-steps { height: auto; display: grid; gap: 12px; counter-reset: fl; margin-top: 28px; }
+  .fl-steps li, .fl-steps li:nth-child(2) { position: relative; left: auto; max-width: none; padding: 0 0 0 34px; transform: none; text-align: left; counter-increment: fl; }
+  .fl-steps li::before { content: counter(fl); position: absolute; left: 0; top: 0; width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; font-size: .75rem; font-weight: 600; color: var(--paper); background: var(--ink-2); }
+}
+@media (prefers-reduced-motion: reduce) { .fl.run .fl-p { display: none; } .fl.run .fl-rotor { animation: none; } }
+
 /* разделы на графите; доска решений — костяной колодец */
 section.band { border-top: 1px solid var(--line); }
 .panel { background: var(--surface); border-color: var(--line); color: var(--ink); }
@@ -443,6 +489,47 @@ footer { background: var(--shade); border-top: 1px solid var(--line); }
       </aside>
     </div>
   </section>
+  <section class="band" id="flow">
+    <div class="wrap">
+      <div class="sechead"><div><h2 data-t="fl_title"></h2></div><p data-t="fl_sub"></p></div>
+      <figure class="fl">
+        <div class="fl-plot">
+          <svg class="fl-svg" viewBox="0 0 1000 300" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+          <defs>
+            <linearGradient id="fl-fade" gradientUnits="userSpaceOnUse" x1="0" x2="1000" y1="0" y2="0">
+              <stop offset=".54" stop-color="#fff"/><stop offset=".82" stop-color="#fff" stop-opacity="0"/>
+            </linearGradient>
+            <mask id="fl-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="1000" height="300"><rect width="1000" height="300" fill="url(#fl-fade)"/></mask>
+          </defs>
+          <path class="fl-base" d="M0 280 H1000"/>
+          <path class="fl-guide" d="M200 0 V280 M630 0 V280 M780 0 V280"/>
+          <path class="fl-l fl-off" d="M0 240 H200"/>
+          <path class="fl-l fl-mw" d="M0 60 H540 C620 60 660 280 760 280 H1000"/><path class="fl-l fl-av" d="M0 120 H560 C630 120 670 280 770 280 H1000"/><path class="fl-l fl-px" d="M0 200 H560 C630 200 670 40 770 40 H1000"/><path class="fl-l fl-sig" d="M200 240 H600 C650 240 680 280 760 280 H1000"/>
+          <g mask="url(#fl-mask)"><path class="fl-p fl-mw" d="M0 60 H540 C620 60 660 280 760 280 H1000" pathLength="1000" style="--dur:2.6s"/><path class="fl-p fl-av" d="M0 120 H560 C630 120 670 280 770 280 H1000" pathLength="1000" style="--dur:3.1s"/><path class="fl-p fl-px" d="M0 200 H560 C630 200 670 40 770 40 H1000" pathLength="1000" style="--dur:3.6s"/><path class="fl-p fl-sig" d="M200 240 H600 C650 240 680 280 760 280 H1000" pathLength="1000" style="--dur:2.2s"/></g>
+          <circle class="fl-dot" cx="200" cy="240" r="5"/>
+        </svg>
+          <svg class="fl-mill" viewBox="0 0 40 100" aria-hidden="true" focusable="false">
+            <path class="fl-tower" d="M18.5 100 L19.4 22 H20.6 L21.5 100 Z"/>
+            <g class="fl-rotor"><path d="M20 20 L18.6 3 Q20 0 21.4 3 Z"/><path d="M20 20 L18.6 3 Q20 0 21.4 3 Z" transform="rotate(120 20 20)"/><path d="M20 20 L18.6 3 Q20 0 21.4 3 Z" transform="rotate(240 20 20)"/><circle cx="20" cy="20" r="1.8"/></g>
+          </svg>
+          <span class="fl-lab" style="--y:60" data-k="mw"><i></i><span data-t="fl_mw"></span></span>
+          <span class="fl-lab" style="--y:120" data-k="av"><i></i><span data-t="fl_av"></span></span>
+          <span class="fl-lab" style="--y:200" data-k="px"><i></i><span data-t="fl_px"></span></span>
+          <span class="fl-lab" style="--y:240" data-k="sig"><i></i><span data-t="lane_sig"></span></span>
+          <b class="fl-n" style="--x:200">1</b><b class="fl-n" style="--x:630">2</b><b class="fl-n" style="--x:780">3</b>
+        </div>
+        <ol class="fl-steps">
+          <li style="--x:200"><b data-t="fl_p1"></b><span data-t="fl_p1s"></span></li>
+          <li style="--x:630"><b data-t="pc_decision"></b><span data-t="fl_p2s"></span></li>
+          <li style="--x:780"><b data-t="fl_p3"></b><span data-t="fl_p3s"></span></li>
+        </ol>
+      </figure>
+    </div>
+  </section>
+  <script type="module">
+      const fl = document.querySelector(".fl");
+      if (fl) new IntersectionObserver(([e]) => fl.classList.toggle("run", e.isIntersecting)).observe(fl);
+    </script>
   <section class="band" id="stops">
     <div class="wrap">
       <div class="sechead"><div><h2 id="st-title"></h2></div><p data-t="st_sub"></p></div>
@@ -1486,6 +1573,8 @@ const HERO = {
 Object.entries(HERO).forEach(([L, o]) => { if (T[L]) Object.assign(T[L], o); });
 Object.entries({"ru": "BirdWatt видит остановку за 3–4 дня, пока решения ещё нет.", "en": "BirdWatt sees a curtailment 3–4 days ahead, before any decision exists.", "de": "BirdWatt erkennt eine Abschaltung 3–4 Tage vorher, bevor entschieden ist.", "nl": "BirdWatt ziet een stillegging 3–4 dagen vooraf, nog vóór het besluit.", "fr": "BirdWatt voit un arrêt 3 à 4 jours à l’avance, avant toute décision.", "sv": "BirdWatt ser ett stopp 3–4 dagar i förväg, innan beslutet är fattat.", "pl": "BirdWatt widzi wyłączenie 3–4 dni wcześniej, zanim zapadnie decyzja.", "es": "BirdWatt ve una parada 3–4 días antes, cuando aún no hay decisión.", "it": "BirdWatt vede un fermo 3–4 giorni prima, quando la decisione non c’è.", "fi": "BirdWatt näkee pysäytyksen 3–4 päivää etukäteen, ennen päätöstä.", "da": "BirdWatt ser et stop 3–4 dage før, inden der er truffet en beslutning.", "nb": "BirdWatt ser en stans 3–4 dager før, før noe vedtak er fattet.", "pt": "A BirdWatt vê uma paragem 3–4 dias antes, antes de haver decisão."}).forEach(([L, s]) => { if (T[L]) { T[L].lead = s; T[L].h1a = T[L].h1a.replace(/[\s,—–-]+$/, ""); } });
 Object.entries({"ru": ["История прогнозов в {s} году", "Каждая остановка в три шага: когда пришёл наш сигнал, что решил регулятор и что стало с рынком. Выберите ночь под графиком.", "Сигнал BirdWatt", "Рынок", "обычно {x}", "Сигнал остановки за {n} сут", "Выпало из сети: ~{x}"], "en": ["Forecast history, {s}", "Each curtailment in three steps: when our signal came, what the regulator decided, and what the market did. Pick a night below the chart.", "BirdWatt signal", "Market", "usually {x}", "Curtailment signal {n} days ahead", "Dropped from the grid: ~{x}"], "de": ["Prognoseverlauf {s}", "Jede Abschaltung in drei Schritten: wann unser Signal kam, was die Behörde entschied und was der Markt tat. Wählen Sie eine Nacht unter der Grafik.", "BirdWatt-Signal", "Markt", "sonst {x}", "Abschaltsignal {n} Tage vorher", "Aus dem Netz gefallen: ~{x}"], "nl": ["Prognosegeschiedenis {s}", "Elke stillegging in drie stappen: wanneer ons signaal kwam, wat de toezichthouder besloot en wat de markt deed. Kies een nacht onder de grafiek.", "BirdWatt-signaal", "Markt", "normaal {x}", "Stilleggingssignaal {n} dagen vooraf", "Uit het net gevallen: ~{x}"], "fr": ["Historique des prévisions en {s}", "Chaque arrêt en trois étapes : quand notre signal est arrivé, ce qu’a décidé le régulateur et ce qu’a fait le marché. Choisissez une nuit sous le graphique.", "Signal BirdWatt", "Marché", "d’habitude {x}", "Signal d’arrêt {n} jours avant", "Retiré du réseau : ~{x}"], "sv": ["Prognoshistorik {s}", "Varje stopp i tre steg: när vår signal kom, vad myndigheten beslutade och vad marknaden gjorde. Välj en natt under diagrammet.", "BirdWatt-signal", "Marknad", "normalt {x}", "Stoppsignal {n} dagar i förväg", "Bortfall från nätet: ~{x}"], "pl": ["Historia prognoz w {s} roku", "Każde wyłączenie w trzech krokach: kiedy przyszedł nasz sygnał, co zdecydował regulator i co zrobił rynek. Wybierz noc pod wykresem.", "Sygnał BirdWatt", "Rynek", "zwykle {x}", "Sygnał wyłączenia {n} dni wcześniej", "Wypadło z sieci: ~{x}"], "es": ["Historial de previsiones en {s}", "Cada parada en tres pasos: cuándo llegó nuestra señal, qué decidió el regulador y qué hizo el mercado. Elija una noche bajo el gráfico.", "Señal BirdWatt", "Mercado", "normalmente {x}", "Señal de parada {n} días antes", "Fuera de la red: ~{x}"], "it": ["Storico delle previsioni nel {s}", "Ogni fermo in tre passi: quando è arrivato il nostro segnale, cosa ha deciso il regolatore e cosa ha fatto il mercato. Scegli una notte sotto il grafico.", "Segnale BirdWatt", "Mercato", "di solito {x}", "Segnale di fermo {n} giorni prima", "Uscito dalla rete: ~{x}"], "fi": ["Ennustehistoria vuonna {s}", "Jokainen pysäytys kolmessa vaiheessa: milloin signaalimme tuli, mitä viranomainen päätti ja mitä markkina teki. Valitse yö kaavion alta.", "BirdWatt-signaali", "Markkina", "tavallisesti {x}", "Pysäytyssignaali {n} päivää etukäteen", "Pois verkosta: ~{x}"], "da": ["Prognosehistorik for {s}", "Hvert stop i tre trin: hvornår vores signal kom, hvad myndigheden besluttede, og hvad markedet gjorde. Vælg en nat under grafen.", "BirdWatt-signal", "Marked", "normalt {x}", "Stopsignal {n} dage før", "Faldet ud af nettet: ~{x}"], "nb": ["Prognosehistorikk for {s}", "Hver stans i tre trinn: når signalet vårt kom, hva myndigheten bestemte og hva markedet gjorde. Velg en natt under grafen.", "BirdWatt-signal", "Marked", "vanligvis {x}", "Stanssignal {n} dager før", "Falt ut av nettet: ~{x}"], "pt": ["Histórico de previsões em {s}", "Cada paragem em três passos: quando chegou o nosso sinal, o que o regulador decidiu e o que fez o mercado. Escolha uma noite abaixo do gráfico.", "Sinal BirdWatt", "Mercado", "normalmente {x}", "Sinal de paragem {n} dias antes", "Fora da rede: ~{x}"]}).forEach(([L, [a, b, c, d, e, f, g]]) => { if (T[L]) { Object.assign(T[L], { st_title: (s) => a.replace("{s}", s).replace(/[:：]\s*$/, ""), st_sub: b, lane_sig: c, lane_mkt: d, usual: (x) => e.replace("{x}", x), sig_stop: (n) => f.replace("{n}", n), mw_out: (x) => g.replace("{x}", x) }); } });
+const FLOW_KEYS = ["fl_title", "fl_sub", "fl_mw", "fl_av", "fl_px", "fl_p1", "fl_p1s", "fl_p2s", "fl_p3", "fl_p3s"];
+Object.entries({"ru": ["Что происходит в ночь остановки", "Сигнал приходит за 3–4 дня. Когда парк останавливают, его мощность уходит из сети, и цена этих часов на рынке обычно растёт. Кто купил заранее, заплатил обычную цену.", "Мощность парка, МВт", "Доступная мощность, %", "Цена на рынке", "Сигнал за 3–4 дня", "Купить по обычной цене", "Остановку объявляют", "Остановка", "Мощность 0, цена обычно выше"], "en": ["What happens on a curtailment night", "The signal comes 3–4 days ahead. When the farm is curtailed, its output leaves the grid and the market price for those hours usually rises. Whoever bought ahead paid the normal price.", "Farm output, MW", "Available capacity, %", "Market price", "Signal 3–4 days ahead", "Buy at the normal price", "The curtailment is announced", "Curtailment", "Output 0, price usually higher"], "de": ["Was in einer Abschaltnacht passiert", "Das Signal kommt 3–4 Tage vorher. Wird der Park abgeschaltet, fehlt seine Leistung im Netz, und der Marktpreis dieser Stunden steigt meist. Wer vorher gekauft hat, zahlte den normalen Preis.", "Parkleistung, MW", "Verfügbare Leistung, %", "Marktpreis", "Signal 3–4 Tage vorher", "Zum normalen Preis kaufen", "Die Abschaltung wird bekannt", "Abschaltung", "Leistung 0, Preis meist höher"], "nl": ["Wat er gebeurt in een nacht met stillegging", "Het signaal komt 3–4 dagen vooraf. Wordt het park stilgelegd, dan verdwijnt zijn vermogen uit het net en stijgt de marktprijs voor die uren meestal. Wie vooraf kocht, betaalde de normale prijs.", "Parkvermogen, MW", "Beschikbaar vermogen, %", "Marktprijs", "Signaal 3–4 dagen vooraf", "Kopen tegen de normale prijs", "De stillegging wordt bekend", "Stillegging", "Vermogen 0, prijs meestal hoger"], "fr": ["Ce qui se passe une nuit d’arrêt", "Le signal arrive 3 à 4 jours avant. Quand le parc est arrêté, sa production quitte le réseau et le prix de ces heures monte en général. Qui a acheté à l’avance a payé le prix normal.", "Production du parc, MW", "Puissance disponible, %", "Prix de marché", "Signal 3 à 4 jours avant", "Acheter au prix normal", "L’arrêt est annoncé", "Arrêt", "Production 0, prix en général plus haut"], "sv": ["Vad som händer en natt med stopp", "Signalen kommer 3–4 dagar i förväg. När parken stoppas försvinner dess effekt från nätet och marknadspriset för de timmarna stiger oftast. Den som köpte i förväg betalade normalt pris.", "Parkens effekt, MW", "Tillgänglig effekt, %", "Marknadspris", "Signal 3–4 dagar före", "Köp till normalt pris", "Stoppet tillkännages", "Stopp", "Effekt 0, priset oftast högre"], "pl": ["Co się dzieje w noc wyłączenia", "Sygnał przychodzi 3–4 dni wcześniej. Gdy farmę się wyłącza, jej moc znika z sieci, a cena tych godzin na rynku zwykle rośnie. Kto kupił wcześniej, zapłacił zwykłą cenę.", "Moc farmy, MW", "Dostępna moc, %", "Cena rynkowa", "Sygnał 3–4 dni wcześniej", "Kup po zwykłej cenie", "Wyłączenie zostaje ogłoszone", "Wyłączenie", "Moc 0, cena zwykle wyższa"], "es": ["Qué pasa en una noche de parada", "La señal llega 3–4 días antes. Cuando el parque se detiene, su potencia sale de la red y el precio de esas horas suele subir. Quien compró antes pagó el precio normal.", "Potencia del parque, MW", "Potencia disponible, %", "Precio de mercado", "Señal 3–4 días antes", "Comprar al precio normal", "Se anuncia la parada", "Parada", "Potencia 0, precio normalmente más alto"], "it": ["Cosa succede in una notte di fermo", "Il segnale arriva 3–4 giorni prima. Quando il parco viene fermato, la sua potenza esce dalla rete e il prezzo di quelle ore di solito sale. Chi ha comprato prima ha pagato il prezzo normale.", "Potenza del parco, MW", "Potenza disponibile, %", "Prezzo di mercato", "Segnale 3–4 giorni prima", "Comprare al prezzo normale", "Il fermo viene annunciato", "Fermo", "Potenza 0, prezzo di solito più alto"], "fi": ["Mitä pysäytysyönä tapahtuu", "Signaali tulee 3–4 päivää etukäteen. Kun puisto pysäytetään, sen teho poistuu verkosta ja näiden tuntien markkinahinta yleensä nousee. Etukäteen ostanut maksoi tavallisen hinnan.", "Puiston teho, MW", "Käytettävissä oleva teho, %", "Markkinahinta", "Signaali 3–4 päivää ennen", "Osta tavalliseen hintaan", "Pysäytys julkistetaan", "Pysäytys", "Teho 0, hinta yleensä korkeampi"], "da": ["Hvad der sker en nat med stop", "Signalet kommer 3–4 dage før. Når parken stoppes, forsvinder dens effekt fra nettet, og markedsprisen for de timer stiger som regel. Den, der købte på forhånd, betalte normal pris.", "Parkens effekt, MW", "Tilgængelig effekt, %", "Markedspris", "Signal 3–4 dage før", "Køb til normal pris", "Stoppet offentliggøres", "Stop", "Effekt 0, prisen som regel højere"], "nb": ["Hva som skjer en natt med stans", "Signalet kommer 3–4 dager før. Når parken stanses, forsvinner effekten fra nettet, og markedsprisen for de timene stiger som regel. Den som kjøpte på forhånd, betalte vanlig pris.", "Parkens effekt, MW", "Tilgjengelig effekt, %", "Markedspris", "Signal 3–4 dager før", "Kjøp til vanlig pris", "Stansen kunngjøres", "Stans", "Effekt 0, prisen som regel høyere"], "pt": ["O que acontece numa noite de paragem", "O sinal chega 3–4 dias antes. Quando o parque para, a sua potência sai da rede e o preço dessas horas costuma subir. Quem comprou antes pagou o preço normal.", "Potência do parque, MW", "Potência disponível, %", "Preço de mercado", "Sinal 3–4 dias antes", "Comprar ao preço normal", "A paragem é anunciada", "Paragem", "Potência 0, preço normalmente mais alto"]}).forEach(([L, v]) => { if (T[L]) FLOW_KEYS.forEach((k, i) => { T[L][k] = v[i]; }); });
 const locale = () => (LANGS.find((l) => l[0] === lang) || LANGS[0])[2];
 const fmt = (n, d = 0) => (n == null ? "—" : new Intl.NumberFormat(locale(), { maximumFractionDigits: d, minimumFractionDigits: d }).format(n));
 const pct = (x) => (x == null ? "—" : `${Math.round(x * 100)}%`);
