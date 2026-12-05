@@ -303,7 +303,7 @@ header.top { background: var(--nav-glass); border-bottom-color: var(--line); }
 .hero { position: relative; isolation: isolate; overflow: clip; min-height: clamp(720px, 60vw, 960px); padding-block: clamp(48px, 6vw, 96px); border: 0; display: flex; }
 .hero > .wrap { width: 100%; }
 .hero-photo { position: absolute; inset: 0; z-index: -2; }
-.hero-photo img { width: 100%; height: 100%; object-fit: cover; object-position: 30% 50%; }
+.hero-photo img { width: 100%; height: 100%; object-fit: cover; object-position: 35% 0%; }
 .hero-3d { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity .8s ease; }
 .hero-3d.on { opacity: 1; }
 video.hero-3d { object-fit: cover; object-position: 35% 0%; }
@@ -432,7 +432,6 @@ section.band { border-top: 1px solid var(--line); }
 .decision { --ink: var(--well); --paper: var(--well-ink); background: var(--ink); color: var(--paper); }
 .decision .btn-primary { background: var(--paper); color: var(--ink); }
 .bigv.act { background: var(--stop); color: var(--well-ink); }
-.credit { margin-top: .4rem; font-size: .8125rem; color: var(--muted); }
 footer { background: var(--shade); border-top: 1px solid var(--line); }
 #access { padding-bottom: clamp(48px, 6vw, 88px); }
 </style>
@@ -458,18 +457,23 @@ footer { background: var(--shade); border-top: 1px solid var(--line); }
 
 <main>
   <section class="hero" id="top">
-    <div class="hero-photo" data-slot="hero"><img src="v2-sea.jpg" srcset="v2-sea-960.jpg 960w, v2-sea.jpg 2400w" sizes="100vw" width="2400" height="1510" alt="Offshore wind farm in a deep blue sea, seen from beside a turbine rotor"></div>
+    <div class="hero-photo" data-slot="hero"><img src="v2-sea.jpg" srcset="v2-sea-960.jpg 960w, v2-sea.jpg 2400w" sizes="100vw" width="2400" height="1140" alt="Offshore wind farm in a deep blue sea, seen from beside a turbine rotor"></div>
     <div class="hero-scrim" aria-hidden="true"></div>
     <script type="module">
       // заставка — видео (ролик Kling, метки «AI» и «KlingAI» срезаны, петля 4,5 с); при «уменьшить движение» и экономии трафика остаётся фото
       const host = document.querySelector(".hero-photo");
       if (host && !matchMedia("(prefers-reduced-motion: reduce)").matches && !navigator.connection?.saveData) {
         const v = document.createElement("video");
-        Object.assign(v, { muted: true, loop: true, autoplay: true, playsInline: true, className: "hero-3d",
+        // Safari на iPhone смотрит на атрибуты, а не только на свойства: muted и playsinline ставим явно
+        for (const a of ["muted", "loop", "autoplay", "playsinline", "webkit-playsinline", "disablepictureinpicture"]) v.setAttribute(a, "");
+        Object.assign(v, { muted: true, defaultMuted: true, className: "hero-3d", preload: "auto",
           src: matchMedia("(min-width: 901px)").matches ? "v2-hero.mp4" : "v2-hero-960.mp4" });
         v.setAttribute("aria-hidden", "true");
         v.addEventListener("playing", () => v.classList.add("on"), { once: true });
         host.append(v);
+        // режим энергосбережения на iPhone запрещает автозапуск: тогда ролик стартует с первого касания, до него видно фото
+        const go = () => v.play().catch(() => {});
+        go().then(() => { if (v.paused) for (const e of ["touchend", "pointerdown", "keydown"]) addEventListener(e, go, { once: true, passive: true }); });
       }
     </script>
     <div class="wrap hero-grid">
@@ -635,7 +639,7 @@ footer { background: var(--shade); border-top: 1px solid var(--line); }
 <footer>
   <div class="wrap">
     <div><span class="wordmark" style="font-size:.95rem"><span class="k-bi">B</span>ird<span class="w"><span class="k-wa">W</span>a<span class="k-tt">t</span>t</span></span><p style="margin-top:.5rem" data-t="foot1"></p></div>
-    <div><p data-t="foot2"></p><p class="mono" id="updated" style="margin-top:.4rem"></p><p class="credit">Photo: Fokke Baarssen / Shutterstock</p></div>
+    <div><p data-t="foot2"></p><p class="mono" id="updated" style="margin-top:.4rem"></p></div>
   </div>
 </footer>
 
