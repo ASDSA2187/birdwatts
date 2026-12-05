@@ -411,10 +411,8 @@ video.hero-3d { object-fit: cover; object-position: 35% 0%; }
 .fl-lab[data-k="mw"] { --c: var(--c-mw); } .fl-lab[data-k="av"] { --c: var(--c-av); } .fl-lab[data-k="px"] { --c: var(--c-px); } .fl-lab[data-k="sig"] { --c: var(--c-sig); }
 .fl-lab[data-k="sig"] { left: calc(200 / 1000 * 100% + 14px); }
 .fl-n { position: absolute; top: -4px; left: calc(var(--x) / 1000 * 100%); transform: translate(-50%, -100%); width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; font-size: .75rem; font-weight: 600; color: var(--paper); background: var(--ink-2); }
-.fl-steps { position: relative; list-style: none; margin: 20px 0 0; padding: 0; height: 4.5rem; }
-.fl-steps li { position: absolute; left: calc(var(--x) / 1000 * 100%); max-width: 20%; }
-/* этап 2 стоит близко к этапу 3: его подпись заканчивается у своей линии */
-.fl-steps li:nth-child(2) { transform: translateX(-100%); text-align: right; padding-right: 12px; }
+.fl-steps { position: relative; list-style: none; margin: 20px 0 0; padding: 0; height: 6rem; }
+.fl-steps li { position: absolute; left: calc(var(--x) / 1000 * 100%); max-width: var(--w); padding-left: 10px; }
 .fl-steps b { display: block; font-weight: 500; }
 .fl-steps span { display: block; font-size: .875rem; color: var(--muted); }
 @media (max-width: 760px) {
@@ -423,7 +421,7 @@ video.hero-3d { object-fit: cover; object-position: 35% 0%; }
   .fl-lab { font-size: .8125rem; }
   .fl-lab[data-k="sig"] { left: 0; }
   .fl-steps { height: auto; display: grid; gap: 12px; counter-reset: fl; margin-top: 28px; }
-  .fl-steps li, .fl-steps li:nth-child(2) { position: relative; left: auto; max-width: none; padding: 0 0 0 34px; transform: none; text-align: left; counter-increment: fl; }
+  .fl-steps li { position: relative; left: auto; max-width: none; padding: 0 0 0 34px; counter-increment: fl; }
   .fl-steps li::before { content: counter(fl); position: absolute; left: 0; top: 0; width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; font-size: .75rem; font-weight: 600; color: var(--paper); background: var(--ink-2); }
 }
 @media (prefers-reduced-motion: reduce) { .fl.run .fl-p { display: none; } .fl.run .fl-rotor { animation: none; } }
@@ -497,15 +495,16 @@ footer { background: var(--shade); border-top: 1px solid var(--line); }
           <svg class="fl-svg" viewBox="0 0 1000 300" preserveAspectRatio="none" aria-hidden="true" focusable="false">
           <defs>
             <linearGradient id="fl-fade" gradientUnits="userSpaceOnUse" x1="0" x2="1000" y1="0" y2="0">
-              <stop offset=".54" stop-color="#fff"/><stop offset=".82" stop-color="#fff" stop-opacity="0"/>
+              <stop offset=".40" stop-color="#fff"/><stop offset=".49" stop-color="#fff" stop-opacity="0"/>
+              <stop offset=".59" stop-color="#fff" stop-opacity="0"/><stop offset=".69" stop-color="#fff"/>
             </linearGradient>
             <mask id="fl-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="1000" height="300"><rect width="1000" height="300" fill="url(#fl-fade)"/></mask>
           </defs>
           <path class="fl-base" d="M0 280 H1000"/>
-          <path class="fl-guide" d="M200 0 V280 M630 0 V280 M780 0 V280"/>
+          <path class="fl-guide" d="M200 0 V280 M380 0 V280 M540 0 V280"/>
           <path class="fl-l fl-off" d="M0 240 H200"/>
-          <path class="fl-l fl-mw" d="M0 60 H540 C620 60 660 280 760 280 H1000"/><path class="fl-l fl-av" d="M0 120 H560 C630 120 670 280 770 280 H1000"/><path class="fl-l fl-px" d="M0 200 H560 C630 200 670 40 770 40 H1000"/><path class="fl-l fl-sig" d="M200 240 H600 C650 240 680 280 760 280 H1000"/>
-          <g mask="url(#fl-mask)"><path class="fl-p fl-mw" d="M0 60 H540 C620 60 660 280 760 280 H1000" pathLength="1000" style="--dur:2.6s"/><path class="fl-p fl-av" d="M0 120 H560 C630 120 670 280 770 280 H1000" pathLength="1000" style="--dur:3.1s"/><path class="fl-p fl-px" d="M0 200 H560 C630 200 670 40 770 40 H1000" pathLength="1000" style="--dur:3.6s"/><path class="fl-p fl-sig" d="M200 240 H600 C650 240 680 280 760 280 H1000" pathLength="1000" style="--dur:2.2s"/></g>
+          <path class="fl-l fl-mw" d="M0 60 H400 C450 60 460 280 500 280 H580 C620 280 630 60 680 60 H1000"/><path class="fl-l fl-av" d="M0 120 H410 C460 120 470 280 510 280 H570 C610 280 620 120 670 120 H1000"/><path class="fl-l fl-px" d="M0 200 H420 C470 200 475 150 520 150 H560 C605 150 610 200 660 200 H1000"/><path class="fl-l fl-sig" d="M200 240 H1000"/>
+          <g mask="url(#fl-mask)"><path class="fl-p fl-mw" d="M0 60 H400 C450 60 460 280 500 280 H580 C620 280 630 60 680 60 H1000" pathLength="1000" style="--dur:2.6s"/><path class="fl-p fl-av" d="M0 120 H410 C460 120 470 280 510 280 H570 C610 280 620 120 670 120 H1000" pathLength="1000" style="--dur:3.1s"/><path class="fl-p fl-px" d="M0 200 H420 C470 200 475 150 520 150 H560 C605 150 610 200 660 200 H1000" pathLength="1000" style="--dur:3.6s"/><path class="fl-p fl-sig" d="M200 240 H1000" pathLength="1000" style="--dur:2.2s"/></g>
           <circle class="fl-dot" cx="200" cy="240" r="5"/>
         </svg>
           <svg class="fl-mill" viewBox="0 0 40 100" aria-hidden="true" focusable="false">
@@ -516,12 +515,12 @@ footer { background: var(--shade); border-top: 1px solid var(--line); }
           <span class="fl-lab" style="--y:120" data-k="av"><i></i><span data-t="fl_av"></span></span>
           <span class="fl-lab" style="--y:200" data-k="px"><i></i><span data-t="fl_px"></span></span>
           <span class="fl-lab" style="--y:240" data-k="sig"><i></i><span data-t="lane_sig"></span></span>
-          <b class="fl-n" style="--x:200">1</b><b class="fl-n" style="--x:630">2</b><b class="fl-n" style="--x:780">3</b>
+          <b class="fl-n" style="--x:200">1</b><b class="fl-n" style="--x:380">2</b><b class="fl-n" style="--x:540">3</b>
         </div>
         <ol class="fl-steps">
-          <li style="--x:200"><b data-t="fl_p1"></b><span data-t="fl_p1s"></span></li>
-          <li style="--x:630"><b data-t="pc_decision"></b><span data-t="fl_p2s"></span></li>
-          <li style="--x:780"><b data-t="fl_p3"></b><span data-t="fl_p3s"></span></li>
+          <li style="--x:200; --w:18%"><b data-t="fl_p1"></b><span data-t="fl_p1s"></span></li>
+          <li style="--x:380; --w:15%"><b data-t="pc_decision"></b><span data-t="fl_p2s"></span></li>
+          <li style="--x:540; --w:30%"><b data-t="fl_p3"></b><span data-t="fl_p3s"></span></li>
         </ol>
       </figure>
     </div>
